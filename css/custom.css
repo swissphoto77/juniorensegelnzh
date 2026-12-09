@@ -1,10 +1,18 @@
+html {
+    scroll-padding-top: 70px; /* Anker unter der fixen Navbar */
+}
+
 body {
-    padding-top: 51px;
+    padding-top: 56px;
     padding-bottom: 20px;
 }
 
 section{
     margin-bottom: 100px;
+}
+
+h2 {
+    margin-top: 20px;
 }
 
 .alert {
@@ -28,18 +36,9 @@ button.btn {
     background: linear-gradient(20deg, #080f1f 30%, #2b4b5a 87%, #435e67 100%);
     background-attachment: fixed;
     color: #fff;
-    text-align: center
-}
-
-@media (min-width: 768px) {
-    .navbar .navbar-nav {
-        display: inline-block;
-        float: none;
-    }
-
-    .navbar .navbar-collapse {
-        text-align: center;
-    }
+    text-align: center;
+    padding: 48px 0;
+    margin-bottom: 30px;
 }
 
  #map-canvas {
@@ -84,7 +83,7 @@ button.btn {
 .bm-box {
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     border-radius: 10px; border: 1px solid; color: #555; font-size: 26px; font-weight: 300; line-height: 1.1;
-    text-align: center; padding: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.25);
+    text-align: center; text-decoration: none; padding: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.25);
 }
 .bm-box small { font-size: 11px; color: #222; margin-top: 2px; }
 .bm-box:hover, .bm-box:focus { text-decoration: none; color: #222; filter: brightness(0.95); }
