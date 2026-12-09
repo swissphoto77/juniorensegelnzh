@@ -89,7 +89,7 @@ button.btn {
 .bm-box small { font-size: 11px; color: #222; margin-top: 2px; }
 .bm-box:hover, .bm-box:focus { text-decoration: none; color: #222; filter: brightness(0.95); }
 .bm-ilca  { background: linear-gradient(#e6dcf2, #c9b5e2); border-color: #9d84c2; }
-.bm-29er, .bm-420 { background: linear-gradient(#dfe9f8, #b5cdf0); border-color: #7fa3d6; }
+.bm-29er { background: linear-gradient(#dfe9f8, #b5cdf0); border-color: #7fa3d6; }
 .bm-yacht { background: linear-gradient(#f1fadf, #d6efab); border-color: #a5cc6e; }
 .bm-opti  { background: linear-gradient(#fbdcdc, #f3a9a9); border-color: #d97b7b; }
 .bm-kurs  { background: linear-gradient(#fde4cc, #f7bc85); border-color: #e3974f; }
