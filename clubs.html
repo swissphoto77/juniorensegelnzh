@@ -19,7 +19,9 @@
 <body>
 
     <nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
-    <div class="container">
+    <br />
+
+<div class="container">
         <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Navigation ein-/ausblenden">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -29,11 +31,13 @@
                 <li class="nav-item"><a class="nav-link" href="boats.html">Bootsklassen</a></li>
                 <li class="nav-item"><a class="nav-link active" aria-current="page" href="clubs.html">Clubs</a></li>
                 <li class="nav-item"><a class="nav-link" href="subscription.html">Anmeldung</a></li>
+                <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
                 <li class="nav-item"><a class="nav-link" href="contact.html">Kontakt</a></li>
             </ul>
         </div>
     </div>
 </nav>
+
 
 
     <div class="container">
@@ -45,32 +49,33 @@
             in welchem der drei Clubs sie Mitglied sind.
         </div>
 
-        <div class="row">
+        <div class="row g-4 mb-4">
             <div class="col-md-4">
-                <h2><img src="assets/sce.png" alt="" height="30" />Segel-Club Enge</h2>
-
-                <p>
-                    <a href="https://www.segelclubenge.ch/junioren">www.segelclubenge.ch/junioren</a>
-                </p>
+                <div class="club-card">
+                    <h2><img src="assets/sce.png" alt="" height="30" /> Segel-Club Enge</h2>
+                    <p class="club-address">Mythenquai 317, 8038 Zürich</p>
+                    <p><span class="club-label">Junioren-Training:</span> Optimist</p>
+                    <p><a href="https://www.segelclubenge.ch/junioren">www.segelclubenge.ch/junioren</a></p>
+                    <a class="btn btn-primary btn-auto" href="contact.html?thema=sce">Kontakt aufnehmen</a>
+                </div>
             </div>
-
-
             <div class="col-md-4">
-                <h2><img src="assets/zyc.jpg" alt="" height="30" /> Zürcher Yacht Club</h2>
-                <p>
-                    <a href="https://www.zyc.ch/de/juga-nachwuchs/die-juga-idee">www.zyc.ch/de/juga-nachwuchs</a>
-                </p>
-
+                <div class="club-card">
+                    <h2><img src="assets/zyc.jpg" alt="" height="30" /> Zürcher Yacht Club</h2>
+                    <p class="club-address">General-Guisan-Quai 17, 8002 Zürich</p>
+                    <p><span class="club-label">Junioren-Training:</span> 29er, Yacht</p>
+                    <p><a href="https://www.zyc.ch/de/juga-nachwuchs/die-juga-idee">www.zyc.ch/de/juga-nachwuchs</a></p>
+                    <a class="btn btn-primary btn-auto" href="contact.html?thema=zyc">Kontakt aufnehmen</a>
+                </div>
             </div>
-
-
             <div class="col-md-4">
-                <h2><img src="assets/zsc.png" alt="" height="30" /> Zürcher Segel Club</h2>
-
-                <p>
-                    <a href="https://www.z-s-c.ch/youth">www.z-s-c.ch/youth</a>
-                </p>
-
+                <div class="club-card">
+                    <h2><img src="assets/zsc.png" alt="" height="30" /> Zürcher Segel Club</h2>
+                    <p class="club-address">Bellerivestrasse 146, 8008 Zürich</p>
+                    <p><span class="club-label">Junioren-Training:</span> ILCA</p>
+                    <p><a href="https://www.z-s-c.ch/youth">www.z-s-c.ch/youth</a></p>
+                    <a class="btn btn-primary btn-auto" href="contact.html?thema=zsc">Kontakt aufnehmen</a>
+                </div>
             </div>
         </div>
 
@@ -79,7 +84,7 @@
 
 <footer class="container text-muted">
     <hr />
-    <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+    <p><a href="faq.html">Fragen &amp; Antworten</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 
     <script src="js/bootstrap.bundle.min.js"></script>

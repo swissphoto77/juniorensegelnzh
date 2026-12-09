@@ -20,7 +20,9 @@
 <body>
 
 <nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
-    <div class="container">
+    <br />
+
+<div class="container">
         <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Navigation ein-/ausblenden">
             <span class="navbar-toggler-icon"></span>
         </button>
@@ -30,48 +32,104 @@
                 <li class="nav-item"><a class="nav-link" href="boats.html">Bootsklassen</a></li>
                 <li class="nav-item"><a class="nav-link" href="clubs.html">Clubs</a></li>
                 <li class="nav-item"><a class="nav-link" href="subscription.html">Anmeldung</a></li>
+                <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
                 <li class="nav-item"><a class="nav-link active" aria-current="page" href="contact.html">Kontakt</a></li>
             </ul>
         </div>
     </div>
 </nav>
 
-<br />
 
 <div class="container">
-    <div class="row">
-        <div class="col-md-4">
-            <h2><img src="assets/sce.png" alt="" height="30" />Segel-Club Enge</h2>
-            <p>
-                Bootsklasse: Optimist<br />
-                <a href="mailto:junioren@segelclubenge.ch">Thilo Linus Kleemann</a>
-            </p>
+    <div class="row g-5">
+        <div class="col-lg-7">
+            <h2 class="section-title">Schreib uns</h2>
+            <p class="text-muted">Wähle, worum es geht. Deine Nachricht geht direkt an die zuständige Person.</p>
+
+            <div id="kontakt-fehler" class="alert alert-danger d-none" role="alert">
+                Deine Nachricht konnte leider nicht gesendet werden. Bitte versuche es später nochmals oder schreib direkt an eine der Ansprechpersonen.
+            </div>
+
+            <!-- data-endpoint: URL von server/kontakt.php auf dem Hosting des SCE. Leer = Fallback über das E-Mail-Programm. -->
+            <form id="kontaktformular" class="contact-form" method="post" data-endpoint="" novalidate>
+                <div class="mb-3">
+                    <label for="thema" class="form-label">Worum geht es?</label>
+                    <select id="thema" name="thema" class="form-select" required>
+                        <option value="" selected disabled>Bitte auswählen</option>
+                        <optgroup label="Bootsklasse">
+                            <option value="optimist">Optimist</option>
+                            <option value="ilca">ILCA</option>
+                            <option value="29er">29er</option>
+                            <option value="j70">J/70</option>
+                            <option value="yacht">Yacht</option>
+                        </optgroup>
+                        <optgroup label="Club">
+                            <option value="sce">Segel-Club Enge (SCE)</option>
+                            <option value="zsc">Zürcher Segel Club (ZSC)</option>
+                            <option value="zyc">Zürcher Yacht Club (ZYC)</option>
+                        </optgroup>
+                        <optgroup label="Allgemein">
+                            <option value="allgemein">Allgemeine Frage</option>
+                        </optgroup>
+                    </select>
+                    <div class="invalid-feedback">Bitte wähle ein Thema.</div>
+                    <div id="empfaenger" class="form-text" aria-live="polite"></div>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-7">
+                        <label for="name" class="form-label">Dein Name</label>
+                        <input id="name" name="name" class="form-control" type="text" autocomplete="name" maxlength="100" required>
+                        <div class="invalid-feedback">Bitte gib deinen Namen an.</div>
+                    </div>
+                    <div class="col-sm-5">
+                        <label for="alter" class="form-label">Alter des Kindes <span class="text-muted">(optional)</span></label>
+                        <input id="alter" name="alter" class="form-control" type="number" min="5" max="25" inputmode="numeric">
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label">Deine E-Mail-Adresse</label>
+                    <input id="email" name="email" class="form-control" type="email" autocomplete="email" maxlength="200" required>
+                    <div class="invalid-feedback">Bitte gib eine gültige E-Mail-Adresse an, damit wir antworten können.</div>
+                </div>
+                <div class="hp-feld" aria-hidden="true">
+                    <label for="website">Website (bitte leer lassen)</label>
+                    <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+                <input type="hidden" name="ts" id="ts" value="">
+                <div class="mb-3">
+                    <label for="nachricht" class="form-label">Nachricht</label>
+                    <textarea id="nachricht" name="nachricht" class="form-control" rows="5" maxlength="5000" required></textarea>
+                    <div class="invalid-feedback">Bitte schreib eine Nachricht.</div>
+                </div>
+                <button type="submit" class="btn btn-accent btn-auto" id="senden">Nachricht senden</button>
+                <p class="form-text mt-2" id="senden-hinweis">Deine Angaben werden nur für die Beantwortung verwendet. Mehr dazu in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
+            </form>
         </div>
 
-        <div class="col-md-4">
-            <h2><img src="assets/zyc.jpg" alt="" height="30" />Zürcher Yacht Club</h2>
-            <p>
-                Bootsklassen: 29er, Yacht<br />
-                <a href="mailto:juga@zyc.ch">Michael Kloetzli</a>
-            </p>
+        <div class="col-lg-5">
+            <h2 class="section-title">Ansprechpersonen</h2>
+            <div class="contact-card">
+                <h3><img src="assets/sce.png" alt="" height="28" /> Segel-Club Enge</h3>
+                <p>Optimist<br /><a href="mailto:sce@juniorensegelnzh.ch">Thilo Linus Kleemann</a></p>
+            </div>
+            <div class="contact-card">
+                <h3><img src="assets/zyc.jpg" alt="" height="28" /> Zürcher Yacht Club</h3>
+                <p>29er, Yacht<br /><a href="mailto:zyc@juniorensegelnzh.ch">Michael Kloetzli</a></p>
+            </div>
+            <div class="contact-card">
+                <h3><img src="assets/zsc.png" alt="" height="28" /> Zürcher Segel Club</h3>
+                <p>ILCA<br /><a href="mailto:zsc@juniorensegelnzh.ch">Theresa Lagler</a></p>
+            </div>
         </div>
-
-        <div class="col-md-4">
-            <h2><img src="assets/zsc.png" alt="" height="30" />Zürcher Segel Club</h2>
-            <p>
-                Bootsklasse: ILCA (Laser)<br />
-                <a href="mailto:junioren@z-s-c.ch">Theresa Lagler</a>
-            </p>
-        </div>
-
     </div>
 </div>
 
 <footer class="container text-muted">
     <hr />
-    <p><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+    <p><a href="faq.html">Fragen &amp; Antworten</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 
 <script src="js/bootstrap.bundle.min.js"></script>
+<script src="js/kontakt.js"></script>
 </body>
 </html>

@@ -100,3 +100,18 @@ button.btn {
     .bm-box { font-size: 17px; border-radius: 7px; }
     .bm-box small { font-size: 9px; }
 }
+
+/* Komponenten (Kontakt, Clubs, FAQ) – vom Design unabhängig */
+a.btn.btn-auto, button.btn.btn-auto { width: auto; }
+.btn-accent { background: #f26b38; border-color: #f26b38; color: #fff; }
+.btn-accent:hover, .btn-accent:focus { background: #d8551f; border-color: #d8551f; color: #fff; }
+.hp-feld { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.platzhalter { background: #fff3cd; color: #7a5b00; padding: 0 .25rem; border-radius: 4px; }
+.section-title { margin-top: 20px; }
+.contact-form { border: 1px solid #dee2e6; border-radius: 8px; padding: 1.25rem; }
+.contact-form .form-label { font-weight: 600; }
+.contact-card, .club-card { border: 1px solid #dee2e6; border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 1rem; }
+.club-card { height: 100%; margin-bottom: 0; }
+.contact-card h3, .club-card h2 { font-size: 1.2rem; margin-top: 0; }
+.club-address { color: #6c757d; margin-bottom: .5rem; }
+.club-label { font-weight: 700; }
