@@ -20,29 +20,31 @@
 ================================================== -->
 <body>
 
-<nav class="navbar navbar-expand-md navbar-dark bg-dark fixed-top">
+<nav class="navbar navbar-expand-lg site-nav fixed-top">
     <div class="container">
-        <button class="navbar-toggler ms-auto" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Navigation ein-/ausblenden">
+        <a class="navbar-brand" href="index.html"><svg class="brand-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3 L16 24 L5 24 Z" fill="currentColor"/><path d="M18 7 L18 24 L27 24 Z" fill="currentColor" opacity=".6"/><path d="M3 26 H29 L26 30 H6 Z" fill="currentColor"/></svg><span>Junioren Segeln <strong>Zürich</strong></span></a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Navigation ein-/ausblenden">
             <span class="navbar-toggler-icon"></span>
         </button>
-        <div id="navbar" class="collapse navbar-collapse justify-content-md-center">
-            <ul class="navbar-nav">
+        <div id="navbar" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
                 <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                 <li class="nav-item"><a class="nav-link" href="boats.html">Bootsklassen</a></li>
                 <li class="nav-item"><a class="nav-link" href="clubs.html">Clubs</a></li>
-                <li class="nav-item"><a class="nav-link" href="subscription.html">Anmeldung</a></li>
                 <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
                 <li class="nav-item"><a class="nav-link" href="contact.html">Kontakt</a></li>
+                <li class="nav-item ms-lg-3"><a class="btn btn-accent btn-cta" href="subscription.html">Jetzt anmelden</a></li>
             </ul>
         </div>
     </div>
 </nav>
 
-<div class="container">
-    <h1 class="mt-4">Danke!</h1>
-    <p class="lead">Deine Nachricht ist unterwegs.</p>
-</div>
-
+<header class="page-hero">
+    <div class="container">
+        <h1>Danke!</h1>
+        <p class="lead">Deine Nachricht ist unterwegs.</p>
+    </div>
+</header>
 
 <div class="container">
     <p>Die zuständige Person meldet sich so bald wie möglich bei dir, normalerweise innert weniger Tage.</p>
@@ -50,9 +52,32 @@
        <a class="btn btn-info btn-auto ms-2" href="boats.html">Bootsklassen ansehen</a></p>
 </div>
 
-<footer class="container text-muted">
-    <hr />
-    <p><a href="faq.html">Fragen &amp; Antworten</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p>
+<footer class="site-footer">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-5">
+                <p class="footer-brand">Junioren Segeln Zürich</p>
+                <p>Ein gemeinsames Angebot von Segel-Club Enge, Zürcher Segel Club und Zürcher Yacht Club.</p>
+            </div>
+            <div class="col-6 col-md-3">
+                <p class="footer-title">Infos</p>
+                <ul class="list-unstyled">
+                    <li><a href="boats.html">Bootsklassen</a></li>
+                    <li><a href="clubs.html">Clubs</a></li>
+                    <li><a href="subscription.html">Anmeldung</a></li>
+                    <li><a href="faq.html">Fragen &amp; Antworten</a></li>
+                    <li><a href="contact.html">Kontakt</a></li>
+                </ul>
+            </div>
+            <div class="col-6 col-md-4">
+                <p class="footer-title">Rechtliches</p>
+                <ul class="list-unstyled">
+                    <li><a href="impressum.html">Impressum</a></li>
+                    <li><a href="datenschutz.html">Datenschutz</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
 </footer>
 
 <script src="js/bootstrap.bundle.min.js"></script>
