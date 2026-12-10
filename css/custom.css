@@ -155,7 +155,6 @@ a.btn.btn-auto, a.btn.btn-cta, .hero-actions a.btn { width: auto; }
 .class-card:hover, .class-card:focus { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(11,37,69,.14); color: inherit; }
 .class-card-media { aspect-ratio: 16 / 10; background: var(--sea-light); overflow: hidden; }
 .class-card-media img { width: 100%; height: 100%; object-fit: cover; }
-.class-card-placeholder { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; font-size: 3rem; font-weight: 800; color: #fff; background: linear-gradient(135deg, #2a9d8f, var(--sea)); }
 .class-card-body { padding: 1.1rem 1.25rem 1.4rem; }
 .class-card-body h3 { font-size: 1.35rem; margin: .2rem 0 .4rem; }
 .class-card-body p { margin: 0; color: var(--muted); }
