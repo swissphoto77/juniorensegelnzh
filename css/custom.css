@@ -114,7 +114,7 @@ a.btn.btn-auto, a.btn.btn-cta, .hero-actions a.btn { width: auto; }
 .site-nav { background: rgba(255,255,255,.96); backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(11,37,69,.08); padding: .6rem 0; }
 .site-nav .navbar-brand { display: flex; align-items: center; gap: .5rem; color: var(--navy); font-weight: 500; }
 .site-nav .navbar-brand strong { font-weight: 800; }
-.brand-icon { width: 30px; height: 30px; color: var(--sea); }
+.brand-icon { width: auto; height: 32px; display: block; }
 .site-nav .nav-link { color: var(--ink); font-weight: 600; padding: .5rem .85rem !important; border-radius: 999px; }
 .site-nav .nav-link:hover { color: var(--sea); }
 .site-nav .nav-link.active { color: var(--sea); background: var(--sea-light); }
@@ -181,6 +181,7 @@ main + .site-footer, .section-cta + .site-footer { margin-top: 0; }
 .site-footer a { color: #fff; text-decoration: none; }
 .site-footer a:hover { text-decoration: underline; }
 .footer-brand { color: #fff; font-weight: 800; font-size: 1.2rem; margin-bottom: .5rem; }
+.footer-icon { height: 24px; width: auto; margin-right: .5rem; vertical-align: -4px; }
 .footer-title { color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; font-size: .8rem; }
 .site-footer li { margin-bottom: .35rem; }
 .table .btn { padding: .45rem .9rem; font-size: .9rem; }
