@@ -18,7 +18,7 @@ return [
 
     // Absender (muss ein Postfach bei Green sein, z. B. noreply@juniorensegelnzh.ch)
     'absender_mail' => 'no-reply@juniorensegelnzh.ch',
-    'absender_name' => 'Junioren Segeln Zürich',
+    'absender_name' => 'Juniorensegeln Zürich',
 
     // SMTP bei Green (Werte aus dem Green-Kundencenter übernehmen)
     'smtp' => [

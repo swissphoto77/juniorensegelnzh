@@ -1,6 +1,6 @@
 # juniorensegelnzh
 
-Webseite Junioren Segeln Zürich
+Webseite Juniorensegeln Zürich
 
 http://www.juniorensegelnzh.ch
 
