@@ -125,3 +125,6 @@ a.btn.btn-auto, button.btn.btn-auto { width: auto; }
 
 /* Jotform-Anmeldeformular (Höhe passt das Jotform-Skript automatisch an) */
 #JotFormIFrame-253113956323050 { width: 100%; min-width: 100%; max-width: 100%; height: 539px; border: none; }
+
+/* Logo (Wimpel) in der Navbar */
+.navbar-brand .brand-icon { height: 28px; width: auto; display: block; }
