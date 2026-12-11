@@ -42,44 +42,6 @@ button.btn {
  div#js-club-intro {
      font-size: 21px;
  }
-/* Bootsklassen-Matrix (ersetzt matrix.jpg) */
-.boat-matrix {
-    display: grid;
-    grid-template-columns: 2.2em 5.5em 1fr 1fr 1fr;
-    grid-template-rows: auto auto repeat(6, minmax(3.6em, auto));
-    gap: 6px;
-    max-width: 720px;
-    margin: 10px 0 20px;
-    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
-}
-.bm-axis-x { grid-column: 3 / 6; grid-row: 1; text-align: center; font-size: 22px; padding-bottom: 6px; border-left: 2px solid #000; }
-.bm-axis-y { grid-column: 1; grid-row: 3 / 9; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 22px; border-left: 2px solid #000; }
-.bm-head { grid-row: 2; text-align: center; font-size: 14px; padding: 6px 0; border-bottom: 2px solid #000; }
-.bm-c1 { grid-column: 3; } .bm-c2 { grid-column: 4; } .bm-c3 { grid-column: 5; }
-.bm-c2, .bm-c3 { border-left: 1px dotted #999; }
-.bm-age { grid-column: 2; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-size: 14px; border-right: 2px solid #000; }
-.bm-age-big { grid-row: 3 / 7; border-bottom: 1px dotted #999; }
-.bm-age-small { grid-row: 7 / 9; }
-.bm-box {
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    border-radius: 10px; border: 1px solid; color: #555; font-size: 26px; font-weight: 300; line-height: 1.1;
-    text-align: center; text-decoration: none; padding: 4px; box-shadow: 0 1px 2px rgba(0,0,0,.25);
-}
-.bm-box small { font-size: 11px; color: #222; margin-top: 2px; }
-.bm-box:hover, .bm-box:focus { text-decoration: none; color: #222; filter: brightness(0.95); }
-.bm-ilca  { background: linear-gradient(#e6dcf2, #c9b5e2); border-color: #9d84c2; }
-.bm-29er { background: linear-gradient(#dfe9f8, #b5cdf0); border-color: #7fa3d6; }
-.bm-j70   { background: linear-gradient(#d9f2ef, #a9ddd6); border-color: #6fbcb2; }
-.bm-yacht { background: linear-gradient(#f1fadf, #d6efab); border-color: #a5cc6e; }
-.bm-opti  { background: linear-gradient(#fbdcdc, #f3a9a9); border-color: #d97b7b; }
-.bm-kurs  { background: linear-gradient(#fde4cc, #f7bc85); border-color: #e3974f; }
-@media (max-width: 600px) {
-    .boat-matrix { grid-template-columns: 1.6em 3.6em 1fr 1fr 1fr; gap: 4px; }
-    .bm-axis-x, .bm-axis-y { font-size: 16px; }
-    .bm-head, .bm-age { font-size: 11px; }
-    .bm-box { font-size: 17px; border-radius: 7px; }
-    .bm-box small { font-size: 9px; }
-}
 
 
 /* ===== Design-Update 2026 ===== */
@@ -207,12 +169,56 @@ main + .site-footer, .section-cta + .site-footer { margin-top: 0; }
 .faq-page .accordion-button:not(.collapsed) { background: var(--sea-light); color: var(--sea); }
 .platzhalter { background: #fff3cd; color: #7a5b00; padding: 0 .25rem; border-radius: 4px; }
 
-/* Positionen in der Bootsklassen-Matrix (ersetzt Inline-Styles) */
-.bm-c1 { grid-column: 3; }
-.bm-c23 { grid-column: 4 / 6; }
-.bm-r3 { grid-row: 3; } .bm-r4 { grid-row: 4; } .bm-r5 { grid-row: 5; } .bm-r6 { grid-row: 6; }
-.bm-r7 { grid-row: 7; } .bm-r8 { grid-row: 8; }
-.bm-r3-5 { grid-row: 3 / 5; } .bm-r5-7 { grid-row: 5 / 7; } .bm-r7-9 { grid-row: 7 / 9; }
-
 /* Jotform-Anmeldeformular (Höhe passt das Jotform-Skript automatisch an) */
 #JotFormIFrame-253113956323050 { width: 100%; min-width: 100%; max-width: 100%; height: 539px; border: none; }
+
+/* Bootsklassen-Matrix nach Alter/Gewicht und Niveau (Stand Design-Artefakt 2026-12-11) */
+.bm { margin: 10px 0 24px; max-width: 1100px; }
+.bm-grid {
+    display: grid;
+    grid-template-columns: clamp(28px, 4vw, 44px) clamp(28px, 4vw, 44px) minmax(0, 1fr) 8px minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto repeat(4, minmax(clamp(72px, 11vw, 112px), auto)) 8px repeat(2, minmax(clamp(72px, 11vw, 112px), auto));
+    gap: 12px;
+    color: #1D2A33;
+}
+.bm-axis-x { grid-column: 3 / 7; grid-row: 1; text-align: center; font-size: clamp(20px, 2.8vw, 30px); font-weight: 600; }
+.bm-head { grid-row: 2; align-self: end; text-align: center; font-size: clamp(14px, 1.6vw, 17px); font-weight: 500; padding-bottom: 10px; hyphens: auto; overflow-wrap: anywhere; }
+.bm-axis-y, .bm-age { display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; }
+.bm-axis-y { grid-column: 1; grid-row: 3 / 10; font-size: clamp(20px, 2.8vw, 30px); font-weight: 600; }
+.bm-age { grid-column: 2; font-size: clamp(13px, 1.5vw, 16px); font-weight: 500; color: #1F3A6E; }
+.bm-age-big { grid-row: 3 / 7; }
+.bm-age-small { grid-row: 8 / 10; }
+.bm-c1 { grid-column: 3; } .bm-c2 { grid-column: 5; } .bm-c3 { grid-column: 6; } .bm-c23 { grid-column: 5 / 7; }
+.bm-r3 { grid-row: 3; } .bm-r4 { grid-row: 4; } .bm-r5 { grid-row: 5; } .bm-r6 { grid-row: 6; }
+.bm-r8 { grid-row: 8; } .bm-r9 { grid-row: 9; }
+.bm-r3-4 { grid-row: 3 / 5; } .bm-r5-6 { grid-row: 5 / 7; } .bm-r8-9 { grid-row: 8 / 10; }
+.bm-box {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    border: 1px solid; border-radius: 14px; padding: 12px; text-decoration: none;
+}
+.bm-box:hover, .bm-box:focus { text-decoration: none; filter: brightness(0.94); }
+.bm-name { font-size: clamp(24px, 3.8vw, 42px); font-weight: 600; line-height: 1.1; }
+.bm-sub { font-size: clamp(13px, 1.5vw, 16px); margin-top: 4px; }
+.bm-ilca-e  { background: #D9E2F1; border-color: #B7C6E2; color: #1F3A6E; }
+.bm-ilca    { background: #1F3A6E; border-color: #1F3A6E; color: #FFFFFF; }
+.bm-29er    { background: #2E6AB3; border-color: #2E6AB3; color: #FFFFFF; }
+.bm-yacht-e { background: #FCF0C8; border-color: #F1D97E; color: #4A3600; }
+.bm-yacht   { background: #F2C230; border-color: #F2C230; color: #3A2A00; }
+.bm-j70     { background: #E09A12; border-color: #E09A12; color: #2E1F00; }
+.bm-opti-e  { background: #F7D6DB; border-color: #EDAAB4; color: #7A0A1C; }
+.bm-kurs    { background: #FFFFFF; border: 2px solid #C8102E; color: #7A0A1C; }
+.bm-opti    { background: #C8102E; border-color: #C8102E; color: #FFFFFF; }
+.bm-ilca-e:hover, .bm-ilca-e:focus { color: #1F3A6E; } .bm-yacht-e:hover, .bm-yacht-e:focus { color: #4A3600; }
+.bm-ilca:hover, .bm-ilca:focus, .bm-29er:hover, .bm-29er:focus, .bm-opti:hover, .bm-opti:focus { color: #FFFFFF; }
+.bm-yacht:hover, .bm-yacht:focus { color: #3A2A00; } .bm-j70:hover, .bm-j70:focus { color: #2E1F00; }
+.bm-opti-e:hover, .bm-opti-e:focus, .bm-kurs:hover, .bm-kurs:focus { color: #7A0A1C; }
+.bm-vline { grid-column: 4; grid-row: 2 / 10; justify-self: center; width: 2px; background: #C5CEDD; border-radius: 1px; }
+.bm-hline { grid-column: 2 / 7; grid-row: 7; align-self: center; height: 2px; background: #C5CEDD; border-radius: 1px; }
+@media (max-width: 576px) {
+    .bm-grid { gap: 6px; }
+    .bm-head { font-size: 12px; padding-bottom: 4px; }
+    .bm-age { font-size: 12px; }
+    .bm-box { padding: 6px 4px; border-radius: 10px; }
+    .bm-name { font-size: 18px; }
+    .bm-sub { font-size: 11px; }
+}
