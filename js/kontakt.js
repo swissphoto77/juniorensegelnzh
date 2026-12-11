@@ -9,11 +9,11 @@
         ilca:      { mail: 'ilca@juniorensegelnzh.ch', wer: 'Zürcher Segel Club (ILCA)' },
         '29er':    { mail: '29er@juniorensegelnzh.ch', wer: 'Zürcher Yacht Club (29er)' },
         yacht:     { mail: 'yacht@juniorensegelnzh.ch', wer: 'Zürcher Yacht Club (Yacht)' },
-        j70:       { mail: 'j70@juniorensegelnzh.ch', wer: 'Junioren Segeln Zürich (J/70)' },
+        j70:       { mail: 'j70@juniorensegelnzh.ch', wer: 'Juniorensegeln Zürich (J/70)' },
         sce:       { mail: 'sce@juniorensegelnzh.ch', wer: 'Segel-Club Enge' },
         zsc:       { mail: 'zsc@juniorensegelnzh.ch', wer: 'Zürcher Segel Club' },
         zyc:       { mail: 'zyc@juniorensegelnzh.ch', wer: 'Zürcher Yacht Club' },
-        allgemein: { mail: 'segeln@juniorensegelnzh.ch', wer: 'Junioren Segeln Zürich' }
+        allgemein: { mail: 'segeln@juniorensegelnzh.ch', wer: 'Juniorensegeln Zürich' }
     };
 
     var form = document.getElementById('kontaktformular');
