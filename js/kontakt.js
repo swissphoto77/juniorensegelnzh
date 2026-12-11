@@ -2,6 +2,16 @@
 // Mit data-endpoint: normales POST an server/kontakt.php (Empfänger werden serverseitig gewählt).
 // Ohne data-endpoint: Fallback, öffnet das E-Mail-Programm mit der passenden Adresse.
 (function () {
+    var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var TX = EN ? {
+        geht: 'Goes to: ', mailVorbereiten: 'Prepare email',
+        mailHinweis: 'When you send the form, your email program opens with the message ready to go.',
+        alter: 'Child\'s age: ', gesendet: '(sent via juniorensegelnzh.ch)', anfrage: 'Enquiry '
+    } : {
+        geht: 'Geht an: ', mailVorbereiten: 'E-Mail vorbereiten',
+        mailHinweis: 'Beim Absenden öffnet sich dein E-Mail-Programm mit der fertigen Nachricht.',
+        alter: 'Alter des Kindes: ', gesendet: '(gesendet über juniorensegelnzh.ch)', anfrage: 'Anfrage '
+    };
     // Nur für den Fallback ohne Server und für den Hinweis "Geht an". Die verbindliche
     // Zuordnung steht in server/kontakt-config.php.
     var EMPFAENGER = {
@@ -29,21 +39,20 @@
     if (endpoint) {
         form.setAttribute('action', endpoint);
     } else {
-        document.getElementById('senden').textContent = 'E-Mail vorbereiten';
-        document.getElementById('senden-hinweis').textContent =
-            'Beim Absenden öffnet sich dein E-Mail-Programm mit der fertigen Nachricht.';
+        document.getElementById('senden').textContent = TX.mailVorbereiten;
+        document.getElementById('senden-hinweis').textContent = TX.mailHinweis;
     }
 
     // Vorauswahl über contact.html?thema=sce usw.
     var vorwahl = new URLSearchParams(window.location.search).get('thema');
     if (vorwahl && EMPFAENGER[vorwahl]) {
         thema.value = vorwahl;
-        hinweis.textContent = 'Geht an: ' + EMPFAENGER[vorwahl].wer;
+        hinweis.textContent = TX.geht + EMPFAENGER[vorwahl].wer;
     }
 
     thema.addEventListener('change', function () {
         var e = EMPFAENGER[thema.value];
-        hinweis.textContent = e ? 'Geht an: ' + e.wer : '';
+        hinweis.textContent = e ? TX.geht + e.wer : '';
     });
 
     form.addEventListener('submit', function (ev) {
@@ -62,10 +71,10 @@
         var name = document.getElementById('name').value.trim();
         var alter = document.getElementById('alter').value.trim();
         var nachricht = document.getElementById('nachricht').value.trim();
-        var body = nachricht + '\n\n--\n' + name + (alter ? '\nAlter des Kindes: ' + alter : '') +
-            '\n(gesendet über juniorensegelnzh.ch)';
+        var body = nachricht + '\n\n--\n' + name + (alter ? '\n' + TX.alter + alter : '') +
+            '\n' + TX.gesendet;
         window.location.href = 'mailto:' + e.mail +
-            '?subject=' + encodeURIComponent('Anfrage ' + themaText + ' – juniorensegelnzh.ch') +
+            '?subject=' + encodeURIComponent(TX.anfrage + themaText + ' – juniorensegelnzh.ch') +
             '&body=' + encodeURIComponent(body);
     });
 })();

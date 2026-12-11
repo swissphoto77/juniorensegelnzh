@@ -82,6 +82,7 @@ a.btn.btn-auto, button.btn.btn-auto, a.btn.btn-cta, .hero-actions a.btn { width:
 .site-nav .nav-link:hover { color: var(--sea); }
 .site-nav .nav-link.active { color: var(--sea); background: var(--sea-light); }
 .site-nav .btn-cta { padding: .5rem 1.1rem; }
+.site-nav .nav-lang { font-size: .85rem; letter-spacing: .06em; }
 @media (max-width: 991.98px) {
     .site-nav .navbar-nav { padding: .75rem 0; gap: .25rem; }
     .site-nav .btn-cta { display: block; width: 100%; margin-top: .5rem; }

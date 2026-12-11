@@ -1,35 +1,115 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://www.juniorensegelnzh.ch/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/"/>
   </url>
   <url>
     <loc>https://www.juniorensegelnzh.ch/boats.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/boats.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/boats.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/boats.html"/>
   </url>
   <url>
     <loc>https://www.juniorensegelnzh.ch/clubs.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/clubs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/clubs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/clubs.html"/>
   </url>
   <url>
     <loc>https://www.juniorensegelnzh.ch/subscription.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/subscription.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/subscription.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/subscription.html"/>
   </url>
   <url>
     <loc>https://www.juniorensegelnzh.ch/faq.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/faq.html"/>
   </url>
   <url>
     <loc>https://www.juniorensegelnzh.ch/contact.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/contact.html"/>
   </url>
   <url>
     <loc>https://www.juniorensegelnzh.ch/impressum.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/impressum.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/impressum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/impressum.html"/>
   </url>
   <url>
     <loc>https://www.juniorensegelnzh.ch/datenschutz.html</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/datenschutz.html"/>
+  </url>
+  <url>
+    <loc>https://www.juniorensegelnzh.ch/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/"/>
+  </url>
+  <url>
+    <loc>https://www.juniorensegelnzh.ch/en/boats.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/boats.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/boats.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/boats.html"/>
+  </url>
+  <url>
+    <loc>https://www.juniorensegelnzh.ch/en/clubs.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/clubs.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/clubs.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/clubs.html"/>
+  </url>
+  <url>
+    <loc>https://www.juniorensegelnzh.ch/en/subscription.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/subscription.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/subscription.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/subscription.html"/>
+  </url>
+  <url>
+    <loc>https://www.juniorensegelnzh.ch/en/faq.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/faq.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/faq.html"/>
+  </url>
+  <url>
+    <loc>https://www.juniorensegelnzh.ch/en/contact.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/contact.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/contact.html"/>
+  </url>
+  <url>
+    <loc>https://www.juniorensegelnzh.ch/en/impressum.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/impressum.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/impressum.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/impressum.html"/>
+  </url>
+  <url>
+    <loc>https://www.juniorensegelnzh.ch/en/datenschutz.html</loc>
+    <lastmod>2026-12-12</lastmod>
+    <xhtml:link rel="alternate" hreflang="de-CH" href="https://www.juniorensegelnzh.ch/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.juniorensegelnzh.ch/en/datenschutz.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.juniorensegelnzh.ch/datenschutz.html"/>
   </url>
 </urlset>

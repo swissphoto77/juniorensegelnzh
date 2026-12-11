@@ -5,65 +5,103 @@
     var root = document.getElementById('bootsfinder');
     if (!root) { return; }
 
+    // Sprache: <html lang="en"> → englische Texte (Seite en/boats.html)
+    var EN = (document.documentElement.lang || '').toLowerCase().indexOf('en') === 0;
+    var TX = EN ? {
+        'Kurs': 'Course', 'Training': 'Training', '1 Person pro Boot': '1 person per boat', '2 Personen pro Boot': '2 people per boat',
+        'Anfängergruppe': "Beginners' group", 'Fortgeschrittene': 'Intermediate group', '3–4 Personen pro Boot': '3–4 people per boat',
+        'Einstieg ins Segeln im Optimist-Kurs bzw. in der Kindersegelschule.': "Learn to sail in an Optimist course or at the children's sailing school.",
+        'Regelmässiges Training im Opti, vom Einsteiger bis zur Regatta.': 'Regular Opti training, from beginner to racing.',
+        'Die Einhand-Jolle ab 14 Jahren, für Einsteiger bis Regatta.': 'The single-handed dinghy from 14 years, for beginners to racing.',
+        'Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.': 'Fast double-handed skiff with trapeze and gennaker for intermediate sailors.',
+        'Segeln im Team (3–6 Personen), mit dem Ziel D-Schein-Prüfung.': 'Sailing as a team (3–6 people), working towards the D licence exam.',
+        'Regattasegeln auf Yachten im Team (3–6 Personen).': 'Yacht racing as a team (3–6 people).',
+        'Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League.': 'Sporty keelboat for teams, e.g. for the Swiss Sailing League.',
+        'Wie viel Segelerfahrung hast du?': 'How much sailing experience do you have?',
+        'Keine oder wenig': 'None or little', 'Ich möchte segeln lernen': 'I want to learn to sail',
+        'Fortgeschritten': 'Intermediate', 'Ich kann selbständig segeln': 'I can sail on my own',
+        'Regatta': 'Racing', 'Ich segle schon Wettkämpfe': 'I already sail in races',
+        'Wie alt bist du?': 'How old are you?', '8–12 Jahre': '8–12 years', '13 Jahre': '13 years', '14–20 Jahre': '14–20 years',
+        'Wie schwer bist du ungefähr?': 'Roughly how much do you weigh?', 'Unter 40 kg': 'Under 40 kg', '50 kg oder mehr': '50 kg or more',
+        'Wie möchtest du segeln?': 'How would you like to sail?', 'Alleine': 'Single-handed', 'Zu zweit': 'Double-handed', 'Im Team': 'As a team',
+        '3–6 Personen pro Boot': '3–6 people per boat',
+        'Hast du den D-Schein?': 'Do you have the D licence?',
+        'Der D-Schein (Segelausweis) kann ab 14 Jahren erworben werden und erlaubt das Führen von Segelbooten auf Schweizer Seen.':
+            'The D licence (Swiss sailing licence) can be obtained from age 14 and allows you to skipper sailing boats on Swiss lakes.',
+        'Ja': 'Yes', 'Nein': 'No',
+        'Einsteiger': 'Beginner', '8–12 J.': '8–12 yrs', '13 J.': '13 yrs', '14–20 J.': '14–20 yrs',
+        'D-Schein: ja': 'D licence: yes', 'D-Schein: nein': 'D licence: no',
+        'Zu zweit segeln geht ab 13 Jahren im 29er, wenn du schon selbständig segeln kannst.': 'Double-handed sailing is possible from 13 in the 29er, if you can already sail on your own.',
+        'Teamsegeln auf Yacht und J/70 ist ab 14 Jahren möglich. Im Opti lernst du die Grundlagen dafür.': 'Team sailing on yachts and the J/70 is possible from 14. In the Opti you learn the basics for it.',
+        'Unter 50 kg kannst du bis etwa 15 Jahre auch noch Opti segeln.': 'Under 50 kg you can keep sailing the Opti until about 15.',
+        'Der 29er ist für Fortgeschrittene. Mit etwas Erfahrung im ILCA oder auf der Yacht steigst du später gut um.': 'The 29er is for intermediate sailors. With some experience in the ILCA or on a yacht, you can switch later on.',
+        'Für die J/70 ist Regatta-Erfahrung Voraussetzung.': 'Racing experience is required for the J/70.',
+        'Den D-Schein kannst du in der Yacht-Anfängergruppe vorbereiten. Damit darfst du sämtliche Segelboote auf Schweizer Seen führen.': "You can prepare for the D licence in the yacht beginners' group. It allows you to skipper any sailing boat on Swiss lakes.",
+        'Antwort ändern': 'Change answer', 'Empfehlung': 'Recommendation', 'Frage ': 'Question ', 'Zurück': 'Back',
+        'Mehr zur Klasse →': 'More about the class →', 'Diese Klassen passen zu dir': 'These classes suit you',
+        'Diese Klasse passt zu dir': 'This class suits you', 'Auch möglich': 'Also possible', 'Jetzt anmelden': 'Sign up now', 'Neu starten': 'Start again'
+    } : {};
+    function t(de) { return Object.prototype.hasOwnProperty.call(TX, de) ? TX[de] : de; }
+
     var KLASSEN = {
-        optiKurs:  { name: 'Optimist', sub: 'Kurs', href: '#optimist', text: 'Einstieg ins Segeln im Optimist-Kurs bzw. in der Kindersegelschule.' },
-        opti:      { name: 'Optimist', sub: 'Training', href: '#optimist', text: 'Regelmässiges Training im Opti, vom Einsteiger bis zur Regatta.' },
-        ilca:      { name: 'ILCA', sub: '1 Person pro Boot', href: '#laser', text: 'Die Einhand-Jolle ab 14 Jahren, für Einsteiger bis Regatta.' },
-        j29:       { name: '29er', sub: '2 Personen pro Boot', href: '#29', text: 'Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.' },
-        yachtEin:  { name: 'Yacht', sub: 'Anfängergruppe', href: '#yacht', text: 'Segeln im Team (3–6 Personen), mit dem Ziel D-Schein-Prüfung.' },
-        yacht:     { name: 'Yacht', sub: 'Fortgeschrittene', href: '#yacht', text: 'Regattasegeln auf Yachten im Team (3–6 Personen).' },
-        j70:       { name: 'J/70', sub: '3–4 Personen pro Boot', href: '#j70', text: 'Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League.' }
+        optiKurs:  { name: 'Optimist', sub: t('Kurs'), href: '#optimist', text: t('Einstieg ins Segeln im Optimist-Kurs bzw. in der Kindersegelschule.') },
+        opti:      { name: 'Optimist', sub: t('Training'), href: '#optimist', text: t('Regelmässiges Training im Opti, vom Einsteiger bis zur Regatta.') },
+        ilca:      { name: 'ILCA', sub: t('1 Person pro Boot'), href: '#laser', text: t('Die Einhand-Jolle ab 14 Jahren, für Einsteiger bis Regatta.') },
+        j29:       { name: '29er', sub: t('2 Personen pro Boot'), href: '#29', text: t('Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.') },
+        yachtEin:  { name: 'Yacht', sub: t('Anfängergruppe'), href: '#yacht', text: t('Segeln im Team (3–6 Personen), mit dem Ziel D-Schein-Prüfung.') },
+        yacht:     { name: 'Yacht', sub: t('Fortgeschrittene'), href: '#yacht', text: t('Regattasegeln auf Yachten im Team (3–6 Personen).') },
+        j70:       { name: 'J/70', sub: t('3–4 Personen pro Boot'), href: '#j70', text: t('Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League.') }
     };
 
     var FRAGEN = {
         erfahrung: {
-            titel: 'Wie viel Segelerfahrung hast du?',
+            titel: t('Wie viel Segelerfahrung hast du?'),
             optionen: [
-                { wert: 'ein', label: 'Keine oder wenig', hint: 'Ich möchte segeln lernen' },
-                { wert: 'fort', label: 'Fortgeschritten', hint: 'Ich kann selbständig segeln' },
-                { wert: 'reg', label: 'Regatta', hint: 'Ich segle schon Wettkämpfe' }
+                { wert: 'ein', label: t('Keine oder wenig'), hint: t('Ich möchte segeln lernen') },
+                { wert: 'fort', label: t('Fortgeschritten'), hint: t('Ich kann selbständig segeln') },
+                { wert: 'reg', label: t('Regatta'), hint: t('Ich segle schon Wettkämpfe') }
             ]
         },
         alter: {
-            titel: 'Wie alt bist du?',
+            titel: t('Wie alt bist du?'),
             optionen: [
-                { wert: 'u13', label: '8–12 Jahre' },
-                { wert: '13', label: '13 Jahre' },
-                { wert: '14', label: '14–20 Jahre' }
+                { wert: 'u13', label: t('8–12 Jahre') },
+                { wert: '13', label: t('13 Jahre') },
+                { wert: '14', label: t('14–20 Jahre') }
             ]
         },
         gewicht: {
-            titel: 'Wie schwer bist du ungefähr?',
+            titel: t('Wie schwer bist du ungefähr?'),
             optionen: [
-                { wert: 'u40', label: 'Unter 40 kg' },
-                { wert: 'leicht', label: '40–49 kg' },
-                { wert: 'schwer', label: '50 kg oder mehr' }
+                { wert: 'u40', label: t('Unter 40 kg') },
+                { wert: 'leicht', label: t('40–49 kg') },
+                { wert: 'schwer', label: t('50 kg oder mehr') }
             ]
         },
         interesse: {
-            titel: 'Wie möchtest du segeln?',
+            titel: t('Wie möchtest du segeln?'),
             optionen: [
-                { wert: 'allein', label: 'Alleine', hint: '1 Person pro Boot' },
-                { wert: 'zweit', label: 'Zu zweit', hint: '2 Personen pro Boot' },
-                { wert: 'team', label: 'Im Team', hint: '3–6 Personen pro Boot' }
+                { wert: 'allein', label: t('Alleine'), hint: t('1 Person pro Boot') },
+                { wert: 'zweit', label: t('Zu zweit'), hint: t('2 Personen pro Boot') },
+                { wert: 'team', label: t('Im Team'), hint: t('3–6 Personen pro Boot') }
             ]
         },
         dschein: {
-            titel: 'Hast du den D-Schein?',
-            info: 'Der D-Schein (Segelausweis) kann ab 14 Jahren erworben werden und erlaubt das Führen von Segelbooten auf Schweizer Seen.',
+            titel: t('Hast du den D-Schein?'),
+            info: t('Der D-Schein (Segelausweis) kann ab 14 Jahren erworben werden und erlaubt das Führen von Segelbooten auf Schweizer Seen.'),
             optionen: [
-                { wert: 'ja', label: 'Ja' },
-                { wert: 'nein', label: 'Nein' }
+                { wert: 'ja', label: t('Ja') },
+                { wert: 'nein', label: t('Nein') }
             ]
         }
     };
 
     var KURZ = {
-        erfahrung: { ein: 'Einsteiger', fort: 'Fortgeschritten', reg: 'Regatta' },
-        alter: { u13: '8–12 J.', '13': '13 J.', '14': '14–20 J.' },
-        gewicht: { u40: '< 40 kg', leicht: '40–49 kg', schwer: '≥ 50 kg' },
-        interesse: { allein: 'Alleine', zweit: 'Zu zweit', team: 'Im Team' },
-        dschein: { ja: 'D-Schein: ja', nein: 'D-Schein: nein' }
+        erfahrung: { ein: t('Einsteiger'), fort: t('Fortgeschritten'), reg: t('Regatta') },
+        alter: { u13: t('8–12 J.'), '13': t('13 J.'), '14': t('14–20 J.') },
+        gewicht: { u40: t('< 40 kg'), leicht: t('40–49 kg'), schwer: t('≥ 50 kg') },
+        interesse: { allein: t('Alleine'), zweit: t('Zu zweit'), team: t('Im Team') },
+        dschein: { ja: t('D-Schein: ja'), nein: t('D-Schein: nein') }
     };
 
     var antworten = {};
@@ -94,9 +132,9 @@
             } else {
                 haupt.push(opti);
                 if (a.interesse === 'zweit') {
-                    hinweise.push('Zu zweit segeln geht ab 13 Jahren im 29er, wenn du schon selbständig segeln kannst.');
+                    hinweise.push(t('Zu zweit segeln geht ab 13 Jahren im 29er, wenn du schon selbständig segeln kannst.'));
                 } else if (a.interesse === 'team' && a.gewicht === 'u40') {
-                    hinweise.push('Teamsegeln auf Yacht und J/70 ist ab 14 Jahren möglich. Im Opti lernst du die Grundlagen dafür.');
+                    hinweise.push(t('Teamsegeln auf Yacht und J/70 ist ab 14 Jahren möglich. Im Opti lernst du die Grundlagen dafür.'));
                 }
             }
             if (a.gewicht !== 'u40') {
@@ -111,12 +149,12 @@
         // 14–20 Jahre
         if (a.interesse === 'allein') {
             haupt.push(KLASSEN.ilca);
-            if (a.gewicht !== 'schwer') { alt.push(opti); hinweise.push('Unter 50 kg kannst du bis etwa 15 Jahre auch noch Opti segeln.'); }
+            if (a.gewicht !== 'schwer') { alt.push(opti); hinweise.push(t('Unter 50 kg kannst du bis etwa 15 Jahre auch noch Opti segeln.')); }
         } else if (a.interesse === 'zweit') {
             if (einsteiger) {
                 haupt.push(KLASSEN.ilca);
                 alt.push(KLASSEN.yachtEin);
-                hinweise.push('Der 29er ist für Fortgeschrittene. Mit etwas Erfahrung im ILCA oder auf der Yacht steigst du später gut um.');
+                hinweise.push(t('Der 29er ist für Fortgeschrittene. Mit etwas Erfahrung im ILCA oder auf der Yacht steigst du später gut um.'));
             } else {
                 haupt.push(KLASSEN.j29);
                 alt.push(KLASSEN.ilca);
@@ -133,12 +171,12 @@
                 haupt.push(KLASSEN.yacht);
             }
             if (!regatta) {
-                hinweise.push('Für die J/70 ist Regatta-Erfahrung Voraussetzung.');
+                hinweise.push(t('Für die J/70 ist Regatta-Erfahrung Voraussetzung.'));
             }
         }
 
         if (a.dschein === 'nein') {
-            hinweise.push('Den D-Schein kannst du in der Yacht-Anfängergruppe vorbereiten. Damit darfst du sämtliche Segelboote auf Schweizer Seen führen.');
+            hinweise.push(t('Den D-Schein kannst du in der Yacht-Anfängergruppe vorbereiten. Damit darfst du sämtliche Segelboote auf Schweizer Seen führen.'));
         }
         return { haupt: haupt, alt: alt, hinweise: hinweise };
     }
@@ -156,14 +194,14 @@
             var li = el('li', 'bf-knoten bf-knoten-fertig');
             var b = el('button', 'bf-knoten-btn', KURZ[key][antworten[key]]);
             b.type = 'button';
-            b.title = 'Antwort ändern';
+            b.title = t('Antwort ändern');
             b.addEventListener('click', function () { zurueckZu(i); });
             li.appendChild(b);
             elPfad.appendChild(li);
         });
         var offen = naechsteFrage();
         var li2 = el('li', 'bf-knoten');
-        li2.appendChild(el('span', offen ? 'bf-knoten-aktiv' : 'bf-knoten-ziel', offen ? '?' : 'Empfehlung'));
+        li2.appendChild(el('span', offen ? 'bf-knoten-aktiv' : 'bf-knoten-ziel', offen ? '?' : t('Empfehlung')));
         elPfad.appendChild(li2);
     }
 
@@ -176,7 +214,7 @@
     function renderFrage(key) {
         var f = FRAGEN[key];
         var box = el('div', 'bf-frage');
-        var schritt = el('p', 'bf-schritt', 'Frage ' + (verlauf.length + 1));
+        var schritt = el('p', 'bf-schritt', t('Frage ') + (verlauf.length + 1));
         var h = el('h3', 'bf-titel', f.titel);
         h.tabIndex = -1;
         box.appendChild(schritt);
@@ -197,7 +235,7 @@
         });
         box.appendChild(opts);
         if (verlauf.length) {
-            var zur = el('button', 'btn btn-info bf-zurueck', 'Zurück');
+            var zur = el('button', 'btn btn-info bf-zurueck', t('Zurück'));
             zur.type = 'button';
             zur.addEventListener('click', function () { zurueckZu(verlauf.length - 1); });
             box.appendChild(zur);
@@ -211,21 +249,21 @@
         a.appendChild(el('span', 'class-card-meta', k.sub));
         a.appendChild(el('span', 'bf-karte-name', k.name));
         a.appendChild(el('span', 'bf-karte-text', k.text));
-        a.appendChild(el('span', 'bf-karte-link', 'Mehr zur Klasse →'));
+        a.appendChild(el('span', 'bf-karte-link', t('Mehr zur Klasse →')));
         return a;
     }
 
     function renderErgebnis() {
         var r = empfehlung(antworten);
         var box = el('div', 'bf-frage bf-ergebnis');
-        var h = el('h3', 'bf-titel', r.haupt.length > 1 ? 'Diese Klassen passen zu dir' : 'Diese Klasse passt zu dir');
+        var h = el('h3', 'bf-titel', r.haupt.length > 1 ? t('Diese Klassen passen zu dir') : t('Diese Klasse passt zu dir'));
         h.tabIndex = -1;
         box.appendChild(h);
         var grid = el('div', 'bf-karten');
         r.haupt.forEach(function (k) { grid.appendChild(karte(k, 'bf-karte-haupt')); });
         box.appendChild(grid);
         if (r.alt.length) {
-            box.appendChild(el('p', 'bf-alt-titel', 'Auch möglich'));
+            box.appendChild(el('p', 'bf-alt-titel', t('Auch möglich')));
             var g2 = el('div', 'bf-karten');
             r.alt.forEach(function (k) { g2.appendChild(karte(k, 'bf-karte-alt')); });
             box.appendChild(g2);
@@ -236,9 +274,9 @@
             box.appendChild(ul);
         }
         var akt = el('div', 'bf-aktionen');
-        var an = el('a', 'btn btn-accent', 'Jetzt anmelden');
+        var an = el('a', 'btn btn-accent', t('Jetzt anmelden'));
         an.href = 'subscription.html';
-        var neu = el('button', 'btn btn-info', 'Neu starten');
+        var neu = el('button', 'btn btn-info', t('Neu starten'));
         neu.type = 'button';
         neu.addEventListener('click', function () { zurueckZu(0); });
         akt.appendChild(an);

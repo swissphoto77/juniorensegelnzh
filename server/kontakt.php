@@ -14,6 +14,10 @@ $cfg = require __DIR__ . '/kontakt-config.php';
 
 function weiter(string $url): never
 {
+    // Englisches Formular (en/contact.html) sendet lang=en -> Danke-/Fehlerseite unter /en/
+    if (($_POST['lang'] ?? '') === 'en') {
+        $url = preg_replace('~^(https?://[^/]+/)(?!en/)~', '$1en/', $url, 1);
+    }
     header('Location: ' . $url, true, 303);
     exit;
 }
