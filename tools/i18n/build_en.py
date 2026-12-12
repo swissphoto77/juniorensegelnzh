@@ -542,10 +542,55 @@ def faq_jsonld(s):
     js = json.dumps(data, ensure_ascii=False, indent=2).replace('</', '<\\/')
     return re.sub(r'(<script type="application/ld\+json">\n).*?(\n    </script>)', lambda m: m.group(1) + js + m.group(2), s, count=1, flags=re.S)
 
+# Kurse pro Bootsklasse als JSON-LD (boats.html, DE und EN aus derselben Liste). J/70 fehlt bewusst:
+# Zusatzangebot einzelner Clubs, keine Anmeldung über diese Website. Altersangaben erst nach Klärung (Fabian).
+CLUBS = {
+    'SCE': ('Segel-Club Enge', 'https://www.segelclubenge.ch/junioren', 'Mythenquai 317', '8038'),
+    'ZSC': ('Zürcher Segel Club', 'https://www.z-s-c.ch/youth', 'Bellerivestrasse 146', '8008'),
+    'ZYC': ('Zürcher Yacht Club', 'https://www.zyc.ch/de/juga-nachwuchs/die-juga-idee', 'General-Guisan-Quai 17', '8002'),
+}
+COURSES = [  # (Anker, Club, Name DE, Name EN, Beschreibung DE, Beschreibung EN)
+    ('optimist', 'SCE', 'Optimist-Training', 'Optimist training',
+     'Regelmässiges Training im Opti, vom Einsteiger bis zur Regatta. Für Anfänger gibt es Kurse bei der Kindersegelschule Zürichsee.',
+     "Regular Opti training, from beginner to racing. Beginners can take courses at the Kindersegelschule Zürichsee children's sailing school."),
+    ('laser', 'ZSC', 'ILCA-Training', 'ILCA training',
+     'Die olympische Einhandjolle ab 14 Jahren, in drei Segelgrössen (ILCA 4, 6 und 7), für Einsteiger bis Regatta.',
+     'The Olympic single-handed dinghy from 14 years, in three sail sizes (ILCA 4, 6 and 7), for beginners to racing.'),
+    ('29', 'ZYC', '29er-Training', '29er training',
+     'Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.',
+     'Fast double-handed skiff with trapeze and gennaker for intermediate sailors.'),
+    ('yacht', 'ZYC', 'Yacht-Training', 'Yacht training',
+     'Segeln im Team (3–6 Personen) auf sportlichen Yachten von etwa 8 m: Anfängergruppe mit Ziel D-Schein, Fortgeschrittene für Yachtregatten.',
+     "Sailing as a team (3–6 people) on sporty yachts of about 8 m: beginners' group working towards the D licence, intermediate group for yacht racing."),
+]
+
+def courses_jsonld(s, lang):
+    en = lang == 'en'
+    page = BASE + ('en/' if en else '') + 'boats.html'
+    items = []
+    for i, (anchor, club, n_de, n_en, d_de, d_en) in enumerate(COURSES, 1):
+        cname, curl, street, plz = CLUBS[club]
+        org = {'@type': 'SportsOrganization', 'name': cname, 'url': curl}
+        items.append({'@type': 'ListItem', 'position': i, 'item': {
+            '@type': 'Course', 'name': n_en if en else n_de, 'description': d_en if en else d_de,
+            'url': page + '#' + anchor, 'inLanguage': 'de-CH', 'provider': org,
+            'hasCourseInstance': {'@type': 'CourseInstance', 'courseMode': 'Onsite', 'location': {
+                '@type': 'Place', 'name': cname, 'address': {'@type': 'PostalAddress', 'streetAddress': street,
+                'postalCode': plz, 'addressLocality': 'Zürich', 'addressCountry': 'CH'}}}}})
+    data = {'@context': 'https://schema.org', '@type': 'ItemList',
+            'name': 'Junior sailing training in Zurich by boat class' if en else 'Junioren-Segeltraining in Zürich nach Bootsklasse',
+            'itemListElement': items}
+    block = ('    <script type="application/ld+json" id="ld-courses">\n%s\n    </script>\n'
+             % json.dumps(data, ensure_ascii=False, indent=2).replace('</', '<\\/'))
+    if 'id="ld-courses"' in s:
+        return re.sub(r'    <script type="application/ld\+json" id="ld-courses">\n.*?\n    </script>\n', lambda m: block, s, count=1, flags=re.S)
+    return s.replace('</head>', block + '</head>', 1)
+
 def ensure_de(de, page):
     """DE-Seite idempotent mit hreflang und Sprachumschalter versehen."""
     if 'hreflang="en"' not in de: de = add_head(de, page, 'de')
     if 'nav-lang' not in de: de = add_switch(de, page, 'de')
+    if page == 'boats': de = courses_jsonld(de, 'de')
     return de
 
 GERMAN = re.compile(r"[äöüÄÖÜß]|\b(und|oder|der|die|das|mit|für|nicht|ist|sind|bei|wir|du|dein|deine|Jahre|Uhr|bitte|Boot|Segel\w*|Trainings|Anmeld\w*)\b")
@@ -574,6 +619,7 @@ def build(check=False):
         en = rep(en, T[page], page)
         en = fix_urls(en, page)
         if page == 'faq': en = faq_jsonld(en)
+        if page == 'boats': en = courses_jsonld(en, 'en')
         en = fix_paths(en)
         problems += ['%s: %s' % (page, x) for x in leftovers(en, de)]
         target = 'en/' + page + '.html'

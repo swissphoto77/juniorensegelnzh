@@ -46,6 +46,7 @@ The website is also available in English: [Juniorensegeln Zürich (English)](htt
 
 ## Optional
 
+- [Volltext aller Seiten](https://www.juniorensegelnzh.ch/llms-full.txt): Inhalt der Hauptseiten als Text, automatisch aus der Website erzeugt.
 - [Startseite](https://www.juniorensegelnzh.ch/)
 - [Impressum](https://www.juniorensegelnzh.ch/impressum.html)
 - [Datenschutz](https://www.juniorensegelnzh.ch/datenschutz.html)

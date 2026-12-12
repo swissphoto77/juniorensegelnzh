@@ -314,4 +314,58 @@
 
     root.classList.add('bf-bereit');
     render(false);
+
+    // WebMCP (js/webmcp.js): derselbe Fragebaum als Werkzeug für KI-Agenten, nur lesend
+    if (window.JSZH_WEBMCP) {
+        var WERTE = {};
+        Object.keys(FRAGEN).forEach(function (k) { WERTE[k] = FRAGEN[k].optionen.map(function (o) { return o.wert; }); });
+        var seite = new URL('boats.html', window.JSZH_WEBMCP.site).href;
+        var aus = function (k) { return { name: k.name, variant: k.sub, description: k.text, url: seite + k.href }; };
+        window.JSZH_WEBMCP.register({
+            name: 'jszh_recommend_boat_class',
+            description: 'Boat class finder of Juniorensegeln Zürich: recommends the junior sailing class (Optimist, ILCA, 29er, yacht, J/70) ' +
+                'for a child or teenager, using the same rules as the finder on the page. ' +
+                'experience: ein = none or little, fort = can sail on their own, reg = already races. ' +
+                'age: u13 = 8–12, 13 = 13, 14 = 14–18, 19 = 19 or older. weight (not needed for age 19): u40 = under 40 kg, leicht = 40–49 kg, schwer = 50 kg or more. ' +
+                'style (not needed for age 19): allein = single-handed, zweit = double-handed, team = team of 3–6. ' +
+                'd_licence (Swiss D sailing licence, only for age 14 or 19): ja / nein.',
+            inputSchema: {
+                type: 'object',
+                properties: {
+                    experience: { type: 'string', enum: WERTE.erfahrung },
+                    age: { type: 'string', enum: WERTE.alter },
+                    weight: { type: 'string', enum: WERTE.gewicht },
+                    style: { type: 'string', enum: WERTE.interesse },
+                    d_licence: { type: 'string', enum: WERTE.dschein }
+                },
+                required: ['experience', 'age']
+            },
+            annotations: { readOnlyHint: true },
+            execute: function (input) {
+                var i = input || {};
+                var a = { erfahrung: i.experience, alter: i.age, gewicht: i.weight, interesse: i.style, dschein: i.d_licence };
+                var feld = { erfahrung: 'experience', alter: 'age', gewicht: 'weight', interesse: 'style', dschein: 'd_licence' };
+                var fehlt = [];
+                Object.keys(feld).forEach(function (k) {
+                    if (a[k] !== undefined && WERTE[k].indexOf(a[k]) < 0) { fehlt.push(feld[k] + ' (one of ' + WERTE[k].join(', ') + ')'); }
+                });
+                if (fehlt.length) { return JSON.stringify({ error: 'Invalid: ' + fehlt.join('; ') }); }
+                // Pflichtfelder wie im Fragebaum ermitteln
+                var probe = {}, k;
+                Object.keys(a).forEach(function (x) { if (a[x] !== undefined) { probe[x] = a[x]; } });
+                var sicherung = antworten;
+                antworten = probe;
+                while ((k = naechsteFrage()) && fehlt.length < 6) { fehlt.push(feld[k] + ' (one of ' + WERTE[k].join(', ') + ')'); antworten[k] = WERTE[k][0]; }
+                antworten = sicherung;
+                if (fehlt.length) { return JSON.stringify({ error: 'Missing: ' + fehlt.join('; ') }); }
+                var r = empfehlung(probe);
+                return JSON.stringify({
+                    recommended: r.haupt.map(aus),
+                    also_possible: r.alt.map(aus),
+                    notes: r.hinweise,
+                    sign_up: new URL('subscription.html', window.JSZH_WEBMCP.site).href
+                });
+            }
+        });
+    }
 })();
