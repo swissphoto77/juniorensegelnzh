@@ -29,7 +29,7 @@
             optionen: [
                 { wert: 'u13', label: '8–12 Jahre' },
                 { wert: '13', label: '13 Jahre' },
-                { wert: '14', label: '14–20 Jahre' }
+                { wert: '14', label: '14–18 Jahre' }
             ]
         },
         gewicht: {
@@ -60,7 +60,7 @@
 
     var KURZ = {
         erfahrung: { ein: 'Einsteiger', fort: 'Fortgeschritten', reg: 'Regatta' },
-        alter: { u13: '8–12 J.', '13': '13 J.', '14': '14–20 J.' },
+        alter: { u13: '8–12 J.', '13': '13 J.', '14': '14–18 J.' },
         gewicht: { u40: '< 40 kg', leicht: '40–49 kg', schwer: '≥ 50 kg' },
         interesse: { allein: 'Alleine', zweit: 'Zu zweit', team: 'Im Team' },
         dschein: { ja: 'D-Schein: ja', nein: 'D-Schein: nein' }
@@ -108,7 +108,7 @@
             return { haupt: haupt, alt: alt, hinweise: hinweise };
         }
 
-        // 14–20 Jahre
+        // 14–18 Jahre
         if (a.interesse === 'allein') {
             haupt.push(KLASSEN.ilca);
             if (a.gewicht !== 'schwer') { alt.push(opti); hinweise.push('Unter 50 kg kannst du bis etwa 15 Jahre auch noch Opti segeln.'); }
