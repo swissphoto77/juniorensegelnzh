@@ -185,6 +185,7 @@ T['boats'] = meta(
     ('aria-hidden="true">Fortge&shy;schrittene</div>', 'aria-hidden="true">Intermediate</div>'),
     ('aria-hidden="true">Wettkampf / Regatta</div>', 'aria-hidden="true">Competition / racing</div>'),
     ('aria-hidden="true">Alter / Gewicht</div>', 'aria-hidden="true">Age / weight</div>'),
+    ('aria-hidden="true">14–20 Jahre / &gt; 50 kg</div>', 'aria-hidden="true">14–20 years / &gt; 50 kg</div>'),
     ('aria-hidden="true">14–18 Jahre / &gt; 50 kg</div>', 'aria-hidden="true">14–18 years / &gt; 50 kg</div>'),
     ('aria-hidden="true">8–14 Jahre / &lt; 50 kg</div>', 'aria-hidden="true">8–14 years / &lt; 50 kg</div>'),
     ('1 Person pro Boot – Einsteiger, 14–18 Jahre, über 50 kg', '1 person per boat – beginner, 14–18 years, over 50 kg'),
