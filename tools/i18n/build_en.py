@@ -182,7 +182,7 @@ T['boats'] = meta(
      'Boat classes by age/weight and level. Each box links to the description of the boat class.'),
     ('aria-hidden="true">Niveau</div>', 'aria-hidden="true">Level</div>'),
     ('aria-hidden="true">Einsteiger</div>', 'aria-hidden="true">Beginner</div>'),
-    ('aria-hidden="true">Fortgeschrittene</div>', 'aria-hidden="true">Intermediate</div>'),
+    ('aria-hidden="true">Fortge&shy;schrittene</div>', 'aria-hidden="true">Intermediate</div>'),
     ('aria-hidden="true">Wettkampf / Regatta</div>', 'aria-hidden="true">Competition / racing</div>'),
     ('aria-hidden="true">Alter / Gewicht</div>', 'aria-hidden="true">Age / weight</div>'),
     ('aria-hidden="true">14–18 Jahre / &gt; 50 kg</div>', 'aria-hidden="true">14–18 years / &gt; 50 kg</div>'),
