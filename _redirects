@@ -3,3 +3,5 @@ http://juniorensegeln.ch/* https://www.juniorensegelnzh.ch/:splat 301!
 https://www.juniorensegeln.ch/* https://www.juniorensegelnzh.ch/:splat 301!
 https://juniorensegeln.ch/* https://www.juniorensegelnzh.ch/:splat 301!
 /server/*  /index.html  404!
+/tools/*  /index.html  404!
+/.githooks/*  /index.html  404!

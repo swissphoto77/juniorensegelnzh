@@ -1,0 +1,7 @@
+#!/bin/sh
+# Verhindert Commits, bei denen en/ nicht zur deutschen Version passt.
+# Aktivieren (einmalig pro Clone): git config core.hooksPath .githooks
+python3 tools/i18n/build_en.py --check || {
+  echo "en/ ist nicht synchron mit DE. Bitte ausführen: python3 tools/i18n/build_en.py" >&2
+  exit 1
+}
