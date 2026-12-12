@@ -12,7 +12,7 @@
         j29:       { name: '29er', sub: '2 Personen pro Boot', href: '#29', text: 'Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.' },
         yachtEin:  { name: 'Yacht', sub: 'Anfängergruppe', href: '#yacht', text: 'Segeln im Team (3–6 Personen), mit dem Ziel D-Schein-Prüfung.' },
         yacht:     { name: 'Yacht', sub: 'Fortgeschrittene', href: '#yacht', text: 'Regattasegeln auf Yachten im Team (3–6 Personen).' },
-        j70:       { name: 'J/70', sub: '3–4 Personen pro Boot', href: '#j70', text: 'Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League. Das Training organisiert jeder Club anders: Frag direkt beim Club nach.' }
+        j70:       { name: 'J/70', sub: '3–4 Personen pro Boot', href: '#j70', text: 'Zusatzangebot einzelner Clubs, nicht im gemeinsamen Programm. Keine Anmeldung über diese Website: Frag direkt beim Club nach.' }
     };
 
     var FRAGEN = {
@@ -92,7 +92,7 @@
             // 19+: Yacht und J/70; J/70 setzt Regatta-Erfahrung voraus
             var reg19 = a.erfahrung === 'reg';
             var yacht19 = (einsteiger || a.dschein === 'nein') ? KLASSEN.yachtEin : KLASSEN.yacht;
-            if (reg19) { haupt.push(yacht19, KLASSEN.j70); } else { haupt.push(yacht19); alt.push(KLASSEN.j70); }
+            haupt.push(yacht19); alt.push(KLASSEN.j70);
             hinweise.push('Ab 19 Jahren segelst du bei uns im Team auf der Yacht oder der J/70.');
             if (!reg19) { hinweise.push('Für die J/70 ist Regatta-Erfahrung Voraussetzung.'); }
             if (a.dschein === 'nein') {
@@ -143,7 +143,7 @@
                 haupt.push(KLASSEN.yachtEin);
                 if (regatta) { alt.push(KLASSEN.j70); }
             } else if (regatta) {
-                haupt.push(KLASSEN.j70, KLASSEN.yacht);
+                haupt.push(KLASSEN.yacht); alt.push(KLASSEN.j70);
             } else {
                 haupt.push(KLASSEN.yacht);
             }

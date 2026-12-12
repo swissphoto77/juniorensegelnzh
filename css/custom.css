@@ -172,3 +172,5 @@ a.btn.btn-auto, button.btn.btn-auto { width: auto; }
 .bf .btn { width: auto; }
 .bf-zurueck { display: inline-block; }
 .bf-aktionen { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+
+.club-offer-note { background: #F3F6FB; border-left: 4px solid #8A99B3; padding: .75rem 1rem; border-radius: 6px; margin: 0 0 1rem; }
