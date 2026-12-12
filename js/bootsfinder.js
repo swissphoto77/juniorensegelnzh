@@ -131,7 +131,7 @@
             // 19+: Yacht und J/70; J/70 setzt Regatta-Erfahrung voraus
             var reg19 = a.erfahrung === 'reg';
             var yacht19 = (einsteiger || a.dschein === 'nein') ? KLASSEN.yachtEin : KLASSEN.yacht;
-            haupt.push(yacht19); alt.push(KLASSEN.j70);
+            if (reg19) { haupt.push(KLASSEN.j70, yacht19); } else { haupt.push(yacht19); alt.push(KLASSEN.j70); }
             hinweise.push(t('Ab 19 Jahren segelst du bei uns im Team auf der Yacht oder der J/70.'));
             if (!reg19) { hinweise.push(t('Für die J/70 ist Regatta-Erfahrung Voraussetzung.')); }
             if (a.dschein === 'nein') {
@@ -182,7 +182,7 @@
                 haupt.push(KLASSEN.yachtEin);
                 if (regatta) { alt.push(KLASSEN.j70); }
             } else if (regatta) {
-                haupt.push(KLASSEN.yacht); alt.push(KLASSEN.j70);
+                haupt.push(KLASSEN.j70, KLASSEN.yacht);
             } else {
                 haupt.push(KLASSEN.yacht);
             }
