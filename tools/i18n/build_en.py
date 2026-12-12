@@ -306,8 +306,8 @@ T['boats'] = meta(
                             In der Gruppe der Fortgeschrittenen wird das Regattasegeln auf Yachten vertieft. Das Ziel ist es ein Team zu formen, welches fähig ist, an Yachtregatten teilzunehmen. Zielpublikum sind Jugendliche ab 14 Jahren.''',
      '''Yacht training takes place on Wednesdays from 5 pm at the ZYC. The beginners' group teaches the basics of sailing, with the aim of passing the D licence exam (the Swiss sailing licence). The D licence allows you to skipper any sailing boat on Swiss lakes.
                             The intermediate group focuses on racing yachts. The aim is to build a team that can compete in yacht regattas. The group is aimed at young people aged 14 and over.'''),
-    ('Neben den Yachten kann im Yacht-Training auch die J/70 eingesetzt werden. Das ändert nichts am Programm: Die Gruppe bleibt das Yacht-Training, mit Einstieg, D-Schein und Yachtregatten.',
-     'Besides the yachts, the J/70 can also be used in yacht training. This does not change the programme: the group remains yacht training, with beginners, the D licence and yacht regattas.'),
+    ('Neben den Yachten kann im Yacht-Training auch die J/70 eingesetzt werden. Am Programm ändert das nichts: Im Mittelpunkt stehen weiterhin der Einstieg ins Teamsegeln, die D-Schein-Prüfung und Yachtregatten.',
+     'Besides the yachts, the J/70 can also be used in yacht training. This does not change the programme: the focus remains on getting started in team sailing, the D licence exam and yacht regattas.'),
     ('Auch im Yacht-Training kann die J/70 eingesetzt werden. Die beiden Angebote ergänzen sich: Das Yacht-Training ist der Einstieg ins Segeln im Team, das J/70-Training baut darauf auf und bereitet gezielt auf Team-Regatten vor.',
      'The J/70 can also be used in yacht training. The two programmes complement each other: yacht training is the way into team sailing, and J/70 training builds on it and prepares you specifically for team regattas.'),
     ('alt="Yachten am Start, im Vordergrund eine orange Flagge"', 'alt="Yachts at the start, an orange flag in the foreground"'),
