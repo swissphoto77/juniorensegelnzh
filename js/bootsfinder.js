@@ -21,7 +21,7 @@
         'Keine oder wenig': 'None or little', 'Ich möchte segeln lernen': 'I want to learn to sail',
         'Fortgeschritten': 'Intermediate', 'Ich kann selbständig segeln': 'I can sail on my own',
         'Regatta': 'Racing', 'Ich segle schon Wettkämpfe': 'I already sail in races',
-        'Wie alt bist du?': 'How old are you?', '8–12 Jahre': '8–12 years', '13 Jahre': '13 years', '14–18 Jahre': '14–18 years', '19+ Jahre': '19+ years',
+        'Wie alt bist du?': 'How old are you?', '7–13 Jahre': '7–13 years', '14–18 Jahre': '14–18 years', '19+ Jahre': '19+ years',
         'Wie schwer bist du ungefähr?': 'Roughly how much do you weigh?', 'Unter 40 kg': 'Under 40 kg', '50 kg oder mehr': '50 kg or more',
         'Wie möchtest du segeln?': 'How would you like to sail?', 'Alleine': 'Single-handed', 'Zu zweit': 'Double-handed', 'Im Team': 'As a team',
         '3–6 Personen pro Boot': '3–6 people per boat',
@@ -29,12 +29,12 @@
         'Der D-Schein (Segelausweis) kann ab 14 Jahren erworben werden und erlaubt das Führen von Segelbooten auf Schweizer Seen.':
             'The D licence (Swiss sailing licence) can be obtained from age 14 and allows you to skipper sailing boats on Swiss lakes.',
         'Ja': 'Yes', 'Nein': 'No',
-        'Einsteiger': 'Beginner', '8–12 J.': '8–12 yrs', '13 J.': '13 yrs', '14–18 J.': '14–18 yrs', '19+ J.': '19+ yrs',
+        'Einsteiger': 'Beginner', '7–13 J.': '7–13 yrs', '14–18 J.': '14–18 yrs', '19+ J.': '19+ yrs',
         'Ab 19 Jahren segelst du bei uns im Team auf der Yacht oder der J/70.': 'From 19, you sail with us as a team on a yacht or the J/70.',
         'D-Schein: ja': 'D licence: yes', 'D-Schein: nein': 'D licence: no',
-        'Zu zweit segeln geht ab 13 Jahren im 29er, wenn du schon selbständig segeln kannst.': 'Double-handed sailing is possible from 13 in the 29er, if you can already sail on your own.',
+        'Zu zweit segeln geht ab 14 Jahren im 29er, wenn du schon selbständig segeln kannst.': 'Double-handed sailing is possible from 14 in the 29er, if you can already sail on your own.',
         'Teamsegeln auf Yacht und J/70 ist ab 14 Jahren möglich. Im Opti lernst du die Grundlagen dafür.': 'Team sailing on yachts and the J/70 is possible from 14. In the Opti you learn the basics for it.',
-        'Unter 50 kg kannst du bis etwa 15 Jahre auch noch Opti segeln.': 'Under 50 kg you can keep sailing the Opti until about 15.',
+        'Unter 50 kg kannst du bis 14 Jahre auch noch Opti segeln.': 'Under 50 kg you can keep sailing the Opti until 14.',
         'Der 29er ist für Fortgeschrittene. Mit etwas Erfahrung im ILCA oder auf der Yacht steigst du später gut um.': 'The 29er is for intermediate sailors. With some experience in the ILCA or on a yacht, you can switch later on.',
         'Für die J/70 ist Regatta-Erfahrung Voraussetzung.': 'Racing experience is required for the J/70.',
         'Den D-Schein kannst du in der Yacht-Anfängergruppe vorbereiten. Damit darfst du sämtliche Segelboote auf Schweizer Seen führen.': "You can prepare for the D licence in the yacht beginners' group. It allows you to skipper any sailing boat on Swiss lakes.",
@@ -66,8 +66,7 @@
         alter: {
             titel: t('Wie alt bist du?'),
             optionen: [
-                { wert: 'u13', label: t('8–12 Jahre') },
-                { wert: '13', label: t('13 Jahre') },
+                { wert: 'u13', label: t('7–13 Jahre') },
                 { wert: '14', label: t('14–18 Jahre') },
                 { wert: '19', label: t('19+ Jahre') }
             ]
@@ -100,7 +99,7 @@
 
     var KURZ = {
         erfahrung: { ein: t('Einsteiger'), fort: t('Fortgeschritten'), reg: t('Regatta') },
-        alter: { u13: t('8–12 J.'), '13': t('13 J.'), '14': t('14–18 J.'), '19': t('19+ J.') },
+        alter: { u13: t('7–13 J.'), '14': t('14–18 J.'), '19': t('19+ J.') },
         gewicht: { u40: t('< 40 kg'), leicht: t('40–49 kg'), schwer: t('≥ 50 kg') },
         interesse: { allein: t('Alleine'), zweit: t('Zu zweit'), team: t('Im Team') },
         dschein: { ja: t('D-Schein: ja'), nein: t('D-Schein: nein') }
@@ -141,17 +140,12 @@
         }
 
         if (a.alter !== '14') {
-            // Unter 14: Optimist ist die Klasse. 29er ab 13 für Fortgeschrittene zu zweit.
-            if (a.alter === '13' && a.interesse === 'zweit' && !einsteiger) {
-                haupt.push(KLASSEN.j29);
-                alt.push(opti);
-            } else {
-                haupt.push(opti);
-                if (a.interesse === 'zweit') {
-                    hinweise.push(t('Zu zweit segeln geht ab 13 Jahren im 29er, wenn du schon selbständig segeln kannst.'));
-                } else if (a.interesse === 'team' && a.gewicht === 'u40') {
-                    hinweise.push(t('Teamsegeln auf Yacht und J/70 ist ab 14 Jahren möglich. Im Opti lernst du die Grundlagen dafür.'));
-                }
+            // Unter 14: Optimist ist die Klasse (7–14 Jahre). 29er erst ab 14 (Fabian 2026-12-12).
+            haupt.push(opti);
+            if (a.interesse === 'zweit') {
+                hinweise.push(t('Zu zweit segeln geht ab 14 Jahren im 29er, wenn du schon selbständig segeln kannst.'));
+            } else if (a.interesse === 'team' && a.gewicht === 'u40') {
+                hinweise.push(t('Teamsegeln auf Yacht und J/70 ist ab 14 Jahren möglich. Im Opti lernst du die Grundlagen dafür.'));
             }
             if (a.gewicht !== 'u40') {
                 // Ab 40 kg: auch ILCA und Yacht-Anfänger anbieten (Wunsch Fabian 2026-12-11)
@@ -165,7 +159,7 @@
         // 14–18 Jahre
         if (a.interesse === 'allein') {
             haupt.push(KLASSEN.ilca);
-            if (a.gewicht !== 'schwer') { alt.push(opti); hinweise.push(t('Unter 50 kg kannst du bis etwa 15 Jahre auch noch Opti segeln.')); }
+            if (a.gewicht !== 'schwer') { alt.push(opti); hinweise.push(t('Unter 50 kg kannst du bis 14 Jahre auch noch Opti segeln.')); }
         } else if (a.interesse === 'zweit') {
             if (einsteiger) {
                 haupt.push(KLASSEN.ilca);
@@ -326,7 +320,7 @@
             description: 'Boat class finder of Juniorensegeln Zürich: recommends the junior sailing class (Optimist, ILCA, 29er, yacht, J/70) ' +
                 'for a child or teenager, using the same rules as the finder on the page. ' +
                 'experience: ein = none or little, fort = can sail on their own, reg = already races. ' +
-                'age: u13 = 8–12, 13 = 13, 14 = 14–18, 19 = 19 or older. weight (not needed for age 19): u40 = under 40 kg, leicht = 40–49 kg, schwer = 50 kg or more. ' +
+                'age: u13 = 7–13, 14 = 14–18, 19 = 19 or older. weight (not needed for age 19): u40 = under 40 kg, leicht = 40–49 kg, schwer = 50 kg or more. ' +
                 'style (not needed for age 19): allein = single-handed, zweit = double-handed, team = team of 3–6. ' +
                 'd_licence (Swiss D sailing licence, only for age 14 or 19): ja / nein.',
             inputSchema: {
