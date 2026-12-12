@@ -1,5 +1,5 @@
 // Bootsklassenfinder (boats.html)
-// Fragebaum: Erfahrung → Alter → Gewicht → Interesse → D-Schein (nur ab 14) → Empfehlung.
+// Fragebaum: Erfahrung → Alter → Gewicht → Interesse → D-Schein (ab 14) → Empfehlung; bei 19+ direkt D-Schein → Yacht/J/70.
 // Die Empfehlungen folgen der Bootsklassen-Matrix auf derselben Seite.
 (function () {
     var root = document.getElementById('bootsfinder');
@@ -21,7 +21,7 @@
         'Keine oder wenig': 'None or little', 'Ich möchte segeln lernen': 'I want to learn to sail',
         'Fortgeschritten': 'Intermediate', 'Ich kann selbständig segeln': 'I can sail on my own',
         'Regatta': 'Racing', 'Ich segle schon Wettkämpfe': 'I already sail in races',
-        'Wie alt bist du?': 'How old are you?', '8–12 Jahre': '8–12 years', '13 Jahre': '13 years', '14–18 Jahre': '14–18 years',
+        'Wie alt bist du?': 'How old are you?', '8–12 Jahre': '8–12 years', '13 Jahre': '13 years', '14–18 Jahre': '14–18 years', '19+ Jahre': '19+ years',
         'Wie schwer bist du ungefähr?': 'Roughly how much do you weigh?', 'Unter 40 kg': 'Under 40 kg', '50 kg oder mehr': '50 kg or more',
         'Wie möchtest du segeln?': 'How would you like to sail?', 'Alleine': 'Single-handed', 'Zu zweit': 'Double-handed', 'Im Team': 'As a team',
         '3–6 Personen pro Boot': '3–6 people per boat',
@@ -29,7 +29,8 @@
         'Der D-Schein (Segelausweis) kann ab 14 Jahren erworben werden und erlaubt das Führen von Segelbooten auf Schweizer Seen.':
             'The D licence (Swiss sailing licence) can be obtained from age 14 and allows you to skipper sailing boats on Swiss lakes.',
         'Ja': 'Yes', 'Nein': 'No',
-        'Einsteiger': 'Beginner', '8–12 J.': '8–12 yrs', '13 J.': '13 yrs', '14–18 J.': '14–18 yrs',
+        'Einsteiger': 'Beginner', '8–12 J.': '8–12 yrs', '13 J.': '13 yrs', '14–18 J.': '14–18 yrs', '19+ J.': '19+ yrs',
+        'Ab 19 Jahren segelst du bei uns im Team auf der Yacht oder der J/70.': 'From 19, you sail with us as a team on a yacht or the J/70.',
         'D-Schein: ja': 'D licence: yes', 'D-Schein: nein': 'D licence: no',
         'Zu zweit segeln geht ab 13 Jahren im 29er, wenn du schon selbständig segeln kannst.': 'Double-handed sailing is possible from 13 in the 29er, if you can already sail on your own.',
         'Teamsegeln auf Yacht und J/70 ist ab 14 Jahren möglich. Im Opti lernst du die Grundlagen dafür.': 'Team sailing on yachts and the J/70 is possible from 14. In the Opti you learn the basics for it.',
@@ -67,7 +68,8 @@
             optionen: [
                 { wert: 'u13', label: t('8–12 Jahre') },
                 { wert: '13', label: t('13 Jahre') },
-                { wert: '14', label: t('14–18 Jahre') }
+                { wert: '14', label: t('14–18 Jahre') },
+                { wert: '19', label: t('19+ Jahre') }
             ]
         },
         gewicht: {
@@ -98,7 +100,7 @@
 
     var KURZ = {
         erfahrung: { ein: t('Einsteiger'), fort: t('Fortgeschritten'), reg: t('Regatta') },
-        alter: { u13: t('8–12 J.'), '13': t('13 J.'), '14': t('14–18 J.') },
+        alter: { u13: t('8–12 J.'), '13': t('13 J.'), '14': t('14–18 J.'), '19': t('19+ J.') },
         gewicht: { u40: t('< 40 kg'), leicht: t('40–49 kg'), schwer: t('≥ 50 kg') },
         interesse: { allein: t('Alleine'), zweit: t('Zu zweit'), team: t('Im Team') },
         dschein: { ja: t('D-Schein: ja'), nein: t('D-Schein: nein') }
@@ -113,9 +115,10 @@
     function naechsteFrage() {
         if (!antworten.erfahrung) { return 'erfahrung'; }
         if (!antworten.alter) { return 'alter'; }
-        if (!antworten.gewicht) { return 'gewicht'; }
-        if (!antworten.interesse) { return 'interesse'; }
-        if (antworten.alter === '14' && !antworten.dschein) { return 'dschein'; }
+        // 19+: nur noch Yacht und J/70 (Fabian 2026-12-12), daher ohne Gewicht und Bootsart
+        if (antworten.alter !== '19' && !antworten.gewicht) { return 'gewicht'; }
+        if (antworten.alter !== '19' && !antworten.interesse) { return 'interesse'; }
+        if ((antworten.alter === '14' || antworten.alter === '19') && !antworten.dschein) { return 'dschein'; }
         return null;
     }
 
@@ -123,6 +126,19 @@
         var haupt = [], alt = [], hinweise = [];
         var einsteiger = a.erfahrung === 'ein';
         var opti = einsteiger ? KLASSEN.optiKurs : KLASSEN.opti;
+
+        if (a.alter === '19') {
+            // 19+: Yacht und J/70; J/70 setzt Regatta-Erfahrung voraus
+            var reg19 = a.erfahrung === 'reg';
+            var yacht19 = (einsteiger || a.dschein === 'nein') ? KLASSEN.yachtEin : KLASSEN.yacht;
+            if (reg19) { haupt.push(yacht19, KLASSEN.j70); } else { haupt.push(yacht19); alt.push(KLASSEN.j70); }
+            hinweise.push(t('Ab 19 Jahren segelst du bei uns im Team auf der Yacht oder der J/70.'));
+            if (!reg19) { hinweise.push(t('Für die J/70 ist Regatta-Erfahrung Voraussetzung.')); }
+            if (a.dschein === 'nein') {
+                hinweise.push(t('Den D-Schein kannst du in der Yacht-Anfängergruppe vorbereiten. Damit darfst du sämtliche Segelboote auf Schweizer Seen führen.'));
+            }
+            return { haupt: haupt, alt: alt, hinweise: hinweise };
+        }
 
         if (a.alter !== '14') {
             // Unter 14: Optimist ist die Klasse. 29er ab 13 für Fortgeschrittene zu zweit.
