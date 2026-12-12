@@ -202,18 +202,18 @@ main + .site-footer, .section-cta + .site-footer { margin-top: 0; }
 .bm-box:hover, .bm-box:focus { text-decoration: none; filter: brightness(0.94); }
 .bm-name { font-size: clamp(24px, 3.8vw, 42px); font-weight: 600; line-height: 1.1; }
 .bm-sub { font-size: clamp(13px, 1.5vw, 16px); margin-top: 4px; }
-.bm-ilca-e  { background: #FCF0C8; border-color: #F1D97E; color: #4A3600; }
-.bm-ilca    { background: #F2C230; border-color: #F2C230; color: #3A2A00; }
-.bm-29er    { background: #E09A12; border-color: #E09A12; color: #2E1F00; }
-.bm-yacht-e { background: #F7D6DB; border-color: #EDAAB4; color: #7A0A1C; }
-.bm-yacht   { background: #8E0C22; border-color: #8E0C22; color: #FFFFFF; }
-.bm-j70     { background: #C8102E; border-color: #C8102E; color: #FFFFFF; }
+.bm-ilca-e  { background: #F7D6DB; border-color: #EDAAB4; color: #7A0A1C; }
+.bm-ilca    { background: #8E0C22; border-color: #8E0C22; color: #FFFFFF; }
+.bm-29er    { background: #C8102E; border-color: #C8102E; color: #FFFFFF; }
+.bm-yacht-e { background: #FCF0C8; border-color: #F1D97E; color: #4A3600; }
+.bm-yacht   { background: #F2C230; border-color: #F2C230; color: #3A2A00; }
+.bm-j70     { background: #E09A12; border-color: #E09A12; color: #2E1F00; }
 .bm-opti-e  { background: #D9E2F1; border-color: #B7C6E2; color: #1F3A6E; }
 .bm-kurs    { background: #FFFFFF; border: 2px solid #1F3A6E; color: #1F3A6E; }
 .bm-opti    { background: #1F3A6E; border-color: #1F3A6E; color: #FFFFFF; }
-.bm-ilca-e:hover, .bm-ilca-e:focus { color: #4A3600; } .bm-yacht-e:hover, .bm-yacht-e:focus { color: #7A0A1C; }
-.bm-yacht:hover, .bm-yacht:focus, .bm-j70:hover, .bm-j70:focus, .bm-opti:hover, .bm-opti:focus { color: #FFFFFF; }
-.bm-ilca:hover, .bm-ilca:focus { color: #3A2A00; } .bm-29er:hover, .bm-29er:focus { color: #2E1F00; }
+.bm-ilca-e:hover, .bm-ilca-e:focus { color: #7A0A1C; } .bm-yacht-e:hover, .bm-yacht-e:focus { color: #4A3600; }
+.bm-ilca:hover, .bm-ilca:focus, .bm-29er:hover, .bm-29er:focus, .bm-opti:hover, .bm-opti:focus { color: #FFFFFF; }
+.bm-yacht:hover, .bm-yacht:focus { color: #3A2A00; } .bm-j70:hover, .bm-j70:focus { color: #2E1F00; }
 .bm-opti-e:hover, .bm-opti-e:focus, .bm-kurs:hover, .bm-kurs:focus { color: #1F3A6E; }
 .bm-vline { grid-column: 4; grid-row: 2 / 10; justify-self: center; width: 2px; background: #C5CEDD; border-radius: 1px; }
 .bm-hline { grid-column: 2 / 7; grid-row: 7; align-self: center; height: 2px; background: #C5CEDD; border-radius: 1px; }
