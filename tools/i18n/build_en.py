@@ -287,25 +287,29 @@ T['boats'] = meta(
     ('<span id="j70-gewicht">ca. 800 kg</span>', '<span id="j70-gewicht">approx. 800 kg</span>'),
     ('''J/70-Training kann jeder der drei Clubs anbieten. Ob, wann und wo trainiert wird, erfährst du direkt beim Club.
                             Trainiert werden Bootshandling, Manöver im Team, Taktik und Strategie. Zielpublikum sind Jugendliche mit Jollen- oder Regattaerfahrung,
-                            die gemeinsam als Crew segeln und an Team-Regatten wie der Swiss Sailing League teilnehmen möchten.''',
+                            die gemeinsam als Crew segeln und an Team-Regatten wie der Swiss Sailing League teilnehmen möchten.
+                            Wer das Segeln im Team erst lernen möchte, startet am besten im Yacht-Training des ZYC, wo ebenfalls J/70 eingesetzt werden können.''',
      '''Any of the three clubs can offer J/70 training. Ask the club directly whether, when and where training takes place.
                             Training covers boat handling, team manoeuvres, tactics and strategy. It is aimed at young people with dinghy or racing experience
-                            who want to sail together as a crew and take part in team regattas such as the Swiss Sailing League.'''),
+                            who want to sail together as a crew and take part in team regattas such as the Swiss Sailing League.
+                            If you first want to learn to sail as a team, the best place to start is yacht training at the ZYC, where J/70s can also be used.'''),
     ('>zur Swiss Sailing League</a>', '>Swiss Sailing League</a>'),
     ('alt="J/70 mit rotem Gennaker vor dunklen Wolken auf dem Zürichsee"', 'alt="J/70 with a red gennaker under dark clouds on Lake Zurich"'),
     ('alt="Junioren-Crew auf der J/70 unter Gennaker"', 'alt="Junior crew on the J/70 under gennaker"'),
     ('alt="J/70 unter Gennaker vor dem Ufer des Zürichsees"', 'alt="J/70 under gennaker off the shore of Lake Zurich"'),
     ('''Unsere Yachtgruppe verwendet sportliche Boote von etwa acht Metern Länge.
-                Im Moment sind es Boote der Klasse mOcean.''',
+                Im Moment sind es Boote der Klasse mOcean, zusätzlich können im Yacht-Training auch J/70 eingesetzt werden.''',
      '''Our yacht group sails sporty boats about eight metres long.
-                At the moment these are boats of the mOcean class.'''),
+                At the moment these are boats of the mOcean class; J/70s can also be used in yacht training.'''),
     ('<span id="yacht-flaeche">30 bis 40 m<sup>2</sup> und 50 bis 70 m<sup>2</sup> (Spi oder Gennaker)</span>',
      '<span id="yacht-flaeche">30 to 40 m<sup>2</sup> and 50 to 70 m<sup>2</sup> (spinnaker or gennaker)</span>'),
     ('<span id="yacht-laenge">ca. 8 m</span>', '<span id="yacht-laenge">approx. 8 m</span>'),
     ('''Das Yacht-Training findet mittwochs ab 17 Uhr im ZYC statt. In der Anfängergruppe wird das Basiswissen des Segelns vermittelt, mit dem Ziel die D-Schein-Prüfung erfolgreich zu absolvieren. Mit dem D-Schein darf man sämtliche Segelboote auf Schweizer Seen führen.
-                            In der Gruppe der Fortgeschrittenen wird das Regattasegeln auf Yachten vertieft. Das Ziel ist es ein Team zu formen, welches fähig ist, an Yachtregatten teilzunehmen. Zielpublikum sind Jugendliche ab 14 Jahren.''',
+                            In der Gruppe der Fortgeschrittenen wird das Regattasegeln auf Yachten vertieft. Das Ziel ist es ein Team zu formen, welches fähig ist, an Yachtregatten teilzunehmen. Zielpublikum sind Jugendliche ab 14 Jahren.
+                            Neben den Yachten können dabei auch J/70 zum Einsatz kommen. Im Yacht-Training stehen das Segeln im Team und der D-Schein im Vordergrund; wer sich danach ganz auf Team-Regatten wie die Swiss Sailing League konzentrieren will, findet im J/70-Training der Clubs den nächsten Schritt.''',
      '''Yacht training takes place on Wednesdays from 5 pm at the ZYC. The beginners' group teaches the basics of sailing, with the aim of passing the D licence exam (the Swiss sailing licence). The D licence allows you to skipper any sailing boat on Swiss lakes.
-                            The intermediate group focuses on racing yachts. The aim is to build a team that can compete in yacht regattas. The group is aimed at young people aged 14 and over.'''),
+                            The intermediate group focuses on racing yachts. The aim is to build a team that can compete in yacht regattas. The group is aimed at young people aged 14 and over.
+                            Besides the yachts, J/70s can also be used. Yacht training focuses on sailing as a team and the D licence; if you then want to concentrate fully on team racing such as the Swiss Sailing League, the J/70 training at the clubs is the next step.'''),
     ('alt="Yachten am Start, im Vordergrund eine orange Flagge"', 'alt="Yachts at the start, an orange flag in the foreground"'),
     ('alt="Yachten mit bunten Vorwindsegeln auf dem See"', 'alt="Yachts with colourful spinnakers on the lake"'),
     ('alt="Yachten beim Runden einer Bahnmarke"', 'alt="Yachts rounding a mark"'),
