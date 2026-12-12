@@ -12,7 +12,7 @@
         j29:       { name: '29er', sub: '2 Personen pro Boot', href: '#29', text: 'Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.' },
         yachtEin:  { name: 'Yacht', sub: 'Anfängergruppe', href: '#yacht', text: 'Segeln im Team (3–6 Personen), mit dem Ziel D-Schein-Prüfung.' },
         yacht:     { name: 'Yacht', sub: 'Fortgeschrittene', href: '#yacht', text: 'Regattasegeln auf Yachten im Team (3–6 Personen).' },
-        j70:       { name: 'J/70', sub: '3–4 Personen pro Boot', href: '#j70', text: 'Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League.' }
+        j70:       { name: 'J/70', sub: '3–4 Personen pro Boot', href: '#j70', text: 'Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League. Das Training organisiert jeder Club anders: Frag direkt beim Club nach.' }
     };
 
     var FRAGEN = {
