@@ -296,9 +296,9 @@ T['boats'] = meta(
     ('alt="Junioren-Crew auf der J/70 unter Gennaker"', 'alt="Junior crew on the J/70 under gennaker"'),
     ('alt="J/70 unter Gennaker vor dem Ufer des Zürichsees"', 'alt="J/70 under gennaker off the shore of Lake Zurich"'),
     ('''Unsere Yachtgruppe verwendet sportliche Boote von etwa acht Metern Länge.
-                Im Moment sind es Boote der Klasse mOcean.''',
+                Im Moment sind es Boote der Klasse mOcean, zusätzlich kann auch die J/70 eingesetzt werden.''',
      '''Our yacht group sails sporty boats about eight metres long.
-                At the moment these are boats of the mOcean class.'''),
+                At the moment these are boats of the mOcean class; the J/70 can also be used.'''),
     ('<span id="yacht-flaeche">30 bis 40 m<sup>2</sup> und 50 bis 70 m<sup>2</sup> (Spi oder Gennaker)</span>',
      '<span id="yacht-flaeche">30 to 40 m<sup>2</sup> and 50 to 70 m<sup>2</sup> (spinnaker or gennaker)</span>'),
     ('<span id="yacht-laenge">ca. 8 m</span>', '<span id="yacht-laenge">approx. 8 m</span>'),
@@ -306,6 +306,10 @@ T['boats'] = meta(
                             In der Gruppe der Fortgeschrittenen wird das Regattasegeln auf Yachten vertieft. Das Ziel ist es ein Team zu formen, welches fähig ist, an Yachtregatten teilzunehmen. Zielpublikum sind Jugendliche ab 14 Jahren.''',
      '''Yacht training takes place on Wednesdays from 5 pm at the ZYC. The beginners' group teaches the basics of sailing, with the aim of passing the D licence exam (the Swiss sailing licence). The D licence allows you to skipper any sailing boat on Swiss lakes.
                             The intermediate group focuses on racing yachts. The aim is to build a team that can compete in yacht regattas. The group is aimed at young people aged 14 and over.'''),
+    ('Neben den Yachten kann im Yacht-Training auch die J/70 eingesetzt werden. Das ändert nichts am Programm: Die Gruppe bleibt das Yacht-Training, mit Einstieg, D-Schein und Yachtregatten.',
+     'Besides the yachts, the J/70 can also be used in yacht training. This does not change the programme: the group remains yacht training, with beginners, the D licence and yacht regattas.'),
+    ('Auch im Yacht-Training kann die J/70 eingesetzt werden. Die beiden Angebote ergänzen sich: Das Yacht-Training ist der Einstieg ins Segeln im Team, das J/70-Training baut darauf auf und bereitet gezielt auf Team-Regatten vor.',
+     'The J/70 can also be used in yacht training. The two programmes complement each other: yacht training is the way into team sailing, and J/70 training builds on it and prepares you specifically for team regattas.'),
     ('alt="Yachten am Start, im Vordergrund eine orange Flagge"', 'alt="Yachts at the start, an orange flag in the foreground"'),
     ('alt="Yachten mit bunten Vorwindsegeln auf dem See"', 'alt="Yachts with colourful spinnakers on the lake"'),
     ('alt="Yachten beim Runden einer Bahnmarke"', 'alt="Yachts rounding a mark"'),
