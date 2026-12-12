@@ -16,7 +16,7 @@
         'Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.': 'Fast double-handed skiff with trapeze and gennaker for intermediate sailors.',
         'Segeln im Team (3–6 Personen), mit dem Ziel D-Schein-Prüfung.': 'Sailing as a team (3–6 people), working towards the D licence exam.',
         'Regattasegeln auf Yachten im Team (3–6 Personen).': 'Yacht racing as a team (3–6 people).',
-        'Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League.': 'Sporty keelboat for teams, e.g. for the Swiss Sailing League.',
+        'Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League. Das Training organisiert jeder Club anders: Frag direkt beim Club nach.': 'Sporty keelboat for teams, e.g. for the Swiss Sailing League. Each club organises its training differently, so ask the club directly.',
         'Wie viel Segelerfahrung hast du?': 'How much sailing experience do you have?',
         'Keine oder wenig': 'None or little', 'Ich möchte segeln lernen': 'I want to learn to sail',
         'Fortgeschritten': 'Intermediate', 'Ich kann selbständig segeln': 'I can sail on my own',
@@ -50,7 +50,7 @@
         j29:       { name: '29er', sub: t('2 Personen pro Boot'), href: '#29', text: t('Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.') },
         yachtEin:  { name: 'Yacht', sub: t('Anfängergruppe'), href: '#yacht', text: t('Segeln im Team (3–6 Personen), mit dem Ziel D-Schein-Prüfung.') },
         yacht:     { name: 'Yacht', sub: t('Fortgeschrittene'), href: '#yacht', text: t('Regattasegeln auf Yachten im Team (3–6 Personen).') },
-        j70:       { name: 'J/70', sub: t('3–4 Personen pro Boot'), href: '#j70', text: t('Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League.') }
+        j70:       { name: 'J/70', sub: t('3–4 Personen pro Boot'), href: '#j70', text: t('Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League. Das Training organisiert jeder Club anders: Frag direkt beim Club nach.') }
     };
 
     var FRAGEN = {
