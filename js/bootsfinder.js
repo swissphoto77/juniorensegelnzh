@@ -16,7 +16,7 @@
         'Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.': 'Fast double-handed skiff with trapeze and gennaker for intermediate sailors.',
         'Segeln im Team (3–6 Personen), mit dem Ziel D-Schein-Prüfung.': 'Sailing as a team (3–6 people), working towards the D licence exam.',
         'Regattasegeln auf Yachten im Team (3–6 Personen).': 'Yacht racing as a team (3–6 people).',
-        'Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League. Das Training organisiert jeder Club anders: Frag direkt beim Club nach.': 'Sporty keelboat for teams, e.g. for the Swiss Sailing League. Each club organises its training differently, so ask the club directly.',
+        'Zusatzangebot einzelner Clubs, nicht im gemeinsamen Programm. Keine Anmeldung über diese Website: Frag direkt beim Club nach.': 'Additional offer from individual clubs, not part of the joint programme. No sign-up via this website: ask the club directly.',
         'Wie viel Segelerfahrung hast du?': 'How much sailing experience do you have?',
         'Keine oder wenig': 'None or little', 'Ich möchte segeln lernen': 'I want to learn to sail',
         'Fortgeschritten': 'Intermediate', 'Ich kann selbständig segeln': 'I can sail on my own',
@@ -51,7 +51,7 @@
         j29:       { name: '29er', sub: t('2 Personen pro Boot'), href: '#29', text: t('Schneller Zweihand-Skiff mit Trapez und Gennaker für Fortgeschrittene.') },
         yachtEin:  { name: 'Yacht', sub: t('Anfängergruppe'), href: '#yacht', text: t('Segeln im Team (3–6 Personen), mit dem Ziel D-Schein-Prüfung.') },
         yacht:     { name: 'Yacht', sub: t('Fortgeschrittene'), href: '#yacht', text: t('Regattasegeln auf Yachten im Team (3–6 Personen).') },
-        j70:       { name: 'J/70', sub: t('3–4 Personen pro Boot'), href: '#j70', text: t('Sportliches Kielboot fürs Team, z. B. für die Swiss Sailing League. Das Training organisiert jeder Club anders: Frag direkt beim Club nach.') }
+        j70:       { name: 'J/70', sub: t('3–4 Personen pro Boot'), href: '#j70', text: t('Zusatzangebot einzelner Clubs, nicht im gemeinsamen Programm. Keine Anmeldung über diese Website: Frag direkt beim Club nach.') }
     };
 
     var FRAGEN = {
@@ -131,7 +131,7 @@
             // 19+: Yacht und J/70; J/70 setzt Regatta-Erfahrung voraus
             var reg19 = a.erfahrung === 'reg';
             var yacht19 = (einsteiger || a.dschein === 'nein') ? KLASSEN.yachtEin : KLASSEN.yacht;
-            if (reg19) { haupt.push(yacht19, KLASSEN.j70); } else { haupt.push(yacht19); alt.push(KLASSEN.j70); }
+            haupt.push(yacht19); alt.push(KLASSEN.j70);
             hinweise.push(t('Ab 19 Jahren segelst du bei uns im Team auf der Yacht oder der J/70.'));
             if (!reg19) { hinweise.push(t('Für die J/70 ist Regatta-Erfahrung Voraussetzung.')); }
             if (a.dschein === 'nein') {
@@ -182,7 +182,7 @@
                 haupt.push(KLASSEN.yachtEin);
                 if (regatta) { alt.push(KLASSEN.j70); }
             } else if (regatta) {
-                haupt.push(KLASSEN.j70, KLASSEN.yacht);
+                haupt.push(KLASSEN.yacht); alt.push(KLASSEN.j70);
             } else {
                 haupt.push(KLASSEN.yacht);
             }

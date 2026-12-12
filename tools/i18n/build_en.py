@@ -100,11 +100,11 @@ def meta(de_desc, en_desc, de_title, en_title, de_og=None, en_og=None):
 T = {}
 
 T['index'] = meta(
-    'Segeln für Kinder und Jugendliche in Zürich: SCE, ZSC und ZYC bieten gemeinsam Training im Optimist, ILCA, 29er, J/70 und auf Yachten an.',
-    'Sailing for children and young people in Zurich: SCE, ZSC and ZYC jointly offer training in the Optimist, ILCA, 29er, J/70 and on yachts.',
+    'Segeln für Kinder und Jugendliche in Zürich: SCE, ZSC und ZYC bieten gemeinsam Training im Optimist, ILCA, 29er und auf Yachten an.',
+    'Sailing for children and young people in Zurich: SCE, ZSC and ZYC jointly offer training in the Optimist, ILCA, 29er and on yachts.',
     'Kinder- und Jugendsegeln – Juniorensegeln Zürich', 'Youth sailing for children and teenagers – Juniorensegeln Zürich') + [
     ('"sport": "Segeln"', '"sport": "Sailing"'),
-    ('"description": "Ein gemeinsames Angebot von Segel-Club Enge, Zürcher Segel Club und Zürcher Yacht Club: Segeltraining für Kinder und Jugendliche im Optimist, ILCA, 29er, J/70 und auf Yachten."',
+    ('"description": "Ein gemeinsames Angebot von Segel-Club Enge, Zürcher Segel Club und Zürcher Yacht Club: Segeltraining für Kinder und Jugendliche im Optimist, ILCA, 29er und auf Yachten."',
      '"description": "A joint programme of Segel-Club Enge, Zürcher Segel Club and Zürcher Yacht Club: sailing training for children and young people in the Optimist, ILCA, 29er, J/70 and on yachts."'),
     ('"@id": "https://www.juniorensegelnzh.ch/#website",\n      "url": "https://www.juniorensegelnzh.ch/",',
      '"@id": "https://www.juniorensegelnzh.ch/en/#website",\n      "url": "https://www.juniorensegelnzh.ch/en/",'),
@@ -143,9 +143,9 @@ T['index'] = meta(
     ('<p>Schnell, athletisch, modern: der Skiff mit Trapez und Gennaker.</p>',
      '<p>Fast, athletic, modern: the skiff with trapeze and gennaker.</p>'),
     ('alt="J/70 mit rotem Gennaker"', 'alt="J/70 with a red gennaker"'),
-    ('<span class="class-card-meta">ab 14 Jahren · 3–4 Personen</span>', '<span class="class-card-meta">14 years and up · 3–4 people</span>'),
-    ('<p>Kielboot fürs Team, auf dem auch die Swiss Sailing League segelt. Das Training organisiert jeder Club anders: Frag direkt beim Club nach.</p>',
-     '<p>A keelboat for teams, also sailed in the Swiss Sailing League. Each club organises its training differently, so ask the club directly.</p>'),
+    ('<span class="class-card-meta">Club-Angebot · ab 14 Jahren · 3–4 Personen</span>', '<span class="class-card-meta">Club offer · 14 years and up · 3–4 people</span>'),
+    ('<p>Kielboot fürs Team, auf dem auch die Swiss Sailing League segelt. Nicht Teil des gemeinsamen Programms: Jeder Club organisiert das Training selbst.</p>',
+     '<p>A keelboat for teams, also sailed in the Swiss Sailing League. Not part of the joint programme: each club organises its own training.</p>'),
     ('alt="Yachten mit bunten Vorwindsegeln"', 'alt="Yachts with colourful spinnakers"'),
     ('<span class="class-card-meta">14–20 Jahre · 3–6 Personen</span>', '<span class="class-card-meta">14–20 years · 3–6 people</span>'),
     ('<p>Gemeinsam auf der Yacht: Teamwork, Manöver und Regatten.</p>', '<p>Together on a yacht: teamwork, manoeuvres and racing.</p>'),
@@ -169,8 +169,8 @@ T['boats'] = meta(
     'Optimist, ILCA, 29er, J/70 and yacht: which boat class suits your age, weight and level? Overview of the junior boat classes in Zurich.',
     'Bootsklassen – Juniorensegeln Zürich', 'Boat classes – Juniorensegeln Zürich') + [
     ('<h1>Bootsklassen</h1>', '<h1>Boat classes</h1>'),
-    ('<p class="lead">Welches Boot passt zu dir? Vom Optimist für Einsteiger bis zur J/70 fürs Team.</p>',
-     '<p class="lead">Which boat suits you? From the Optimist for beginners to the J/70 for teams.</p>'),
+    ('<p class="lead">Welches Boot passt zu dir? Vom Optimist für Einsteiger bis zur Yacht fürs Team.</p>',
+     '<p class="lead">Which boat suits you? From the Optimist for beginners to the yacht for teams.</p>'),
     ('<h2 id="bf-h">Bootsklassenfinder</h2>', '<h2 id="bf-h">Boat class finder</h2>'),
     ('<h3>In wenigen Fragen zur passenden Klasse</h3>', '<h3>A few questions to find the right class</h3>'),
     ('aria-label="Deine Antworten"', 'aria-label="Your answers"'),
@@ -280,6 +280,8 @@ T['boats'] = meta(
     ('alt="29er-Crew im Trapez am Wind"', 'alt="29er crew on the trapeze, sailing close-hauled"'),
     ('alt="29er mit gelbem Gennaker, Crew im Trapez"', 'alt="29er with a yellow gennaker, crew on the trapeze"'),
     ('alt="Theorie-Besprechung der 29er-Junioren am Flipchart"', 'alt="29er juniors in a theory session at the flipchart"'),
+    ('<p class="club-offer-note"><strong>Zusatzangebot einzelner Clubs:</strong> Die J/70 gehört nicht zum gemeinsamen Jahresprogramm. Jeder Club organisiert das Training anders, eine Anmeldung über diese Website gibt es nicht. Frag direkt beim Club nach.</p>',
+     '<p class="club-offer-note"><strong>Additional offer from individual clubs:</strong> The J/70 is not part of the joint annual programme. Each club organises its training differently, and there is no sign-up via this website. Ask the club directly.</p>'),
     ('''Die J/70 ist ein sportliches Kielboot mit Gennaker für eine Crew von drei bis vier Personen.
                 Sie ist das Einheitsboot der Swiss Sailing League und eignet sich ideal, um als Team Regatten zu segeln.''',
      '''The J/70 is a sporty keelboat with a gennaker for a crew of three to four.
