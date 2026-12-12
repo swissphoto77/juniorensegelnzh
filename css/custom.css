@@ -77,6 +77,9 @@ a.btn.btn-auto, button.btn.btn-auto, a.btn.btn-cta, .hero-actions a.btn { width:
 .site-nav { background: rgba(255,255,255,.96); backdrop-filter: blur(8px); box-shadow: 0 1px 0 rgba(11,37,69,.08); padding: .6rem 0; }
 .site-nav .navbar-brand { display: flex; align-items: center; gap: .5rem; color: var(--navy); font-weight: 500; }
 .site-nav .navbar-brand strong { font-weight: 800; }
+.brand-clubs { display: inline-flex; align-items: center; }
+.brand-clubs img { width: 24px; height: 24px; display: block; }
+.brand-clubs img + img { margin-left: -5px; }
 .brand-icon { width: auto; height: 32px; display: block; }
 .site-nav .nav-link { color: var(--ink); font-weight: 600; padding: .5rem .85rem !important; border-radius: 999px; }
 .site-nav .nav-link:hover { color: var(--sea); }
