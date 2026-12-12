@@ -1,5 +1,5 @@
 // Bootsklassenfinder (boats.html)
-// Fragebaum: Erfahrung → Alter → Gewicht → Interesse → D-Schein (nur ab 14) → Empfehlung.
+// Fragebaum: Erfahrung → Alter → Gewicht → Interesse → D-Schein (ab 14) → Empfehlung; bei 19+ direkt D-Schein → Yacht/J/70.
 // Die Empfehlungen folgen der Bootsklassen-Matrix auf derselben Seite.
 (function () {
     var root = document.getElementById('bootsfinder');
@@ -29,7 +29,8 @@
             optionen: [
                 { wert: 'u13', label: '8–12 Jahre' },
                 { wert: '13', label: '13 Jahre' },
-                { wert: '14', label: '14–18 Jahre' }
+                { wert: '14', label: '14–18 Jahre' },
+                { wert: '19', label: '19+ Jahre' }
             ]
         },
         gewicht: {
@@ -60,7 +61,7 @@
 
     var KURZ = {
         erfahrung: { ein: 'Einsteiger', fort: 'Fortgeschritten', reg: 'Regatta' },
-        alter: { u13: '8–12 J.', '13': '13 J.', '14': '14–18 J.' },
+        alter: { u13: '8–12 J.', '13': '13 J.', '14': '14–18 J.', '19': '19+ J.' },
         gewicht: { u40: '< 40 kg', leicht: '40–49 kg', schwer: '≥ 50 kg' },
         interesse: { allein: 'Alleine', zweit: 'Zu zweit', team: 'Im Team' },
         dschein: { ja: 'D-Schein: ja', nein: 'D-Schein: nein' }
@@ -75,9 +76,10 @@
     function naechsteFrage() {
         if (!antworten.erfahrung) { return 'erfahrung'; }
         if (!antworten.alter) { return 'alter'; }
-        if (!antworten.gewicht) { return 'gewicht'; }
-        if (!antworten.interesse) { return 'interesse'; }
-        if (antworten.alter === '14' && !antworten.dschein) { return 'dschein'; }
+        // 19+: nur noch Yacht und J/70 (Fabian 2026-12-12), daher ohne Gewicht und Bootsart
+        if (antworten.alter !== '19' && !antworten.gewicht) { return 'gewicht'; }
+        if (antworten.alter !== '19' && !antworten.interesse) { return 'interesse'; }
+        if ((antworten.alter === '14' || antworten.alter === '19') && !antworten.dschein) { return 'dschein'; }
         return null;
     }
 
@@ -85,6 +87,19 @@
         var haupt = [], alt = [], hinweise = [];
         var einsteiger = a.erfahrung === 'ein';
         var opti = einsteiger ? KLASSEN.optiKurs : KLASSEN.opti;
+
+        if (a.alter === '19') {
+            // 19+: Yacht und J/70; J/70 setzt Regatta-Erfahrung voraus
+            var reg19 = a.erfahrung === 'reg';
+            var yacht19 = (einsteiger || a.dschein === 'nein') ? KLASSEN.yachtEin : KLASSEN.yacht;
+            if (reg19) { haupt.push(yacht19, KLASSEN.j70); } else { haupt.push(yacht19); alt.push(KLASSEN.j70); }
+            hinweise.push('Ab 19 Jahren segelst du bei uns im Team auf der Yacht oder der J/70.');
+            if (!reg19) { hinweise.push('Für die J/70 ist Regatta-Erfahrung Voraussetzung.'); }
+            if (a.dschein === 'nein') {
+                hinweise.push('Den D-Schein kannst du in der Yacht-Anfängergruppe vorbereiten. Damit darfst du sämtliche Segelboote auf Schweizer Seen führen.');
+            }
+            return { haupt: haupt, alt: alt, hinweise: hinweise };
+        }
 
         if (a.alter !== '14') {
             // Unter 14: Optimist ist die Klasse. 29er ab 13 für Fortgeschrittene zu zweit.
