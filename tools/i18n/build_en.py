@@ -100,11 +100,11 @@ def meta(de_desc, en_desc, de_title, en_title, de_og=None, en_og=None):
 T = {}
 
 T['index'] = meta(
-    'Segeln für Kinder und Jugendliche in Zürich: SCE, ZSC und ZYC bieten gemeinsam Training im Optimist, ILCA, 29er und auf Yachten an.',
-    'Sailing for children and young people in Zurich: SCE, ZSC and ZYC jointly offer training in the Optimist, ILCA, 29er and on yachts.',
+    'Segeln für Kinder und Jugendliche in Zürich: SCE, ZSC und ZYC bieten gemeinsam Training im Optimist, ILCA, 29er, J/70 und auf Yachten an.',
+    'Sailing for children and young people in Zurich: SCE, ZSC and ZYC jointly offer training in the Optimist, ILCA, 29er, J/70 and on yachts.',
     'Kinder- und Jugendsegeln – Juniorensegeln Zürich', 'Youth sailing for children and teenagers – Juniorensegeln Zürich') + [
     ('"sport": "Segeln"', '"sport": "Sailing"'),
-    ('"description": "Ein gemeinsames Angebot von Segel-Club Enge, Zürcher Segel Club und Zürcher Yacht Club: Segeltraining für Kinder und Jugendliche im Optimist, ILCA, 29er und auf Yachten."',
+    ('"description": "Ein gemeinsames Angebot von Segel-Club Enge, Zürcher Segel Club und Zürcher Yacht Club: Segeltraining für Kinder und Jugendliche im Optimist, ILCA, 29er, J/70 und auf Yachten."',
      '"description": "A joint programme of Segel-Club Enge, Zürcher Segel Club and Zürcher Yacht Club: sailing training for children and young people in the Optimist, ILCA, 29er, J/70 and on yachts."'),
     ('"@id": "https://www.juniorensegelnzh.ch/#website",\n      "url": "https://www.juniorensegelnzh.ch/",',
      '"@id": "https://www.juniorensegelnzh.ch/en/#website",\n      "url": "https://www.juniorensegelnzh.ch/en/",'),
