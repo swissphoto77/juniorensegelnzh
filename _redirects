@@ -6,3 +6,4 @@ https://juniorensegeln.ch/* https://www.juniorensegelnzh.ch/:splat 301!
 /tools/*  /index.html  404!
 /.githooks/*  /index.html  404!
 /.idea/*  /index.html  404!
+/CLAUDE.md  /index.html  404!
